@@ -1,0 +1,24 @@
+SpineEngine2 E2 learned vertebral-body corner head
+status=complete
+corpus_records=44
+corpus_bodies=389
+corpus_split=CT:299,MR:69,OTHER:21
+truth_sources=human:273,confirmed:116
+seed=20260813
+pretraining=none
+opset=17
+input=input,float32,[1,2,dynamic_H,dynamic_W]
+input_preparation=SpineEngine3.PrepareShared,8_px_per_cm,pad_up_to_multiple_of_16
+output_index=0
+output=corners,float32,[1,8,H/2,W/2]
+channels=LeftTop.dx,LeftTop.dy,RightTop.dx,RightTop.dy,LeftBottom.dx,LeftBottom.dy,RightBottom.dx,RightBottom.dy
+offset_frame=working_pixels_relative_to_requested_centre
+training_fit_all_corner_px=median:1.76,p90:4.16
+training_fit_CT_corner_px=median:1.86,p90:4.55
+training_fit_MR_corner_px=median:1.45,p90:2.98
+training_fit_OTHER_corner_px=median:1.54,p90:2.86
+training_fit_all_within_3px=192/389,49.4_percent
+confidence_calibrated=false
+confidence_value=0
+sha256=13726a086cdbc2955b0d297697d632179fbb3bf483681b972633861ca91662a1
+bytes=820390

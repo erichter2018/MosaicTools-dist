@@ -1,0 +1,10 @@
+SpineEngine2 learned heatmaps
+corpus_count=313
+seed=20260810
+pretraining=none
+opset=17
+canonical_px_per_cm=24
+context_size=256x256
+detail_size=288x384
+channels=body,cervical,thoracic,lumbar,sacral,C2,T1,T12,L1,S1
+input_channels=grayscale[-1,1],modality[CT=1,non-CT=-1]

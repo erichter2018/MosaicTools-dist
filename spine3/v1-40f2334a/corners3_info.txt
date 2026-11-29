@@ -1,0 +1,14 @@
+SpineEngine3 E3 vertebral-body corner head
+corpus_count=352
+seed=1337
+pretraining=none
+opset=17
+canonical_px_per_cm=8
+input_size=dynamic HxW, multiples of 16
+input_channels=grayscale[-4,4] zero outside the rendered image,validmask[0,1]
+outputs=heat[1,1,H/2,W/2],offset[1,2,H/2,W/2],level[1,25,H/2,W/2]
+levels=C1..S1
+epochs=1200
+width=24,40,64,96
+sha256=ade25304b3638322ab63faed1a2075de5f8eaeabe2b59303868b97335df6cf01
+bytes=2281151

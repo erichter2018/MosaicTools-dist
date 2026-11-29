@@ -69,3 +69,26 @@ context) from Hounsfield units. Used to exclude touching jugular veins and disam
 
 Trained on the TotalSegmentator CT dataset v3 (Wasserthal J. et al., CC BY 4.0) and SegRap 2023 (Luo X. et al., CC BY 4.0)
 - details and changes in `ca1/ATTRIBUTION.md`.
+
+## ct2/ - CT2, native Hounsfield-unit axial CT anatomy model
+
+`run4-7cd4e834/`: `weights1.part`, `weights2.part`, `weights3.part` (reassembled into `ct2_argmax.onnx`, SHA-256 `7cd4e834932f94ee38e6c166cf99d1381f661bf1e45df47a5cd49e2491408c6f`), plus `ct2_classes.json` and `ct2_input.json`.
+
+## spinesam/ - SpineSam, prompt-guided vertebral-body segmentation
+
+`vit-t-v1/`: `vit_t_encoder.onnx`, `vit_t_decoder.onnx`, `LICENSE.txt`, `README.md`.
+
+## automeasure2/ & automeasure1/ - Click-prompted lesion caliper models
+
+- `automeasure2/v1/`: `am2.onnx`, `am2_info.json`
+- `automeasure1/v1/`: `automeasure1.onnx`, `automeasure1_info.txt`
+
+## spine3/ & spine2/ - Learned sagittal spine labeling & vertebral corner models
+
+- `spine3/v1-40f2334a/`: `spinenet3.onnx`, `corners3.onnx`, `model_info.txt`, `corners3_info.txt`
+- `spine2/v1-baaa597b/`: `context.onnx`, `detail.onnx`, `corners2.onnx`, `model_info.txt`, `corners2_info.txt`
+
+## components/ - Versioned helper components
+
+- `components/fixlayout/0.3.48-6e5179ea8179/`: `FixLayout.zip` plus the corresponding Eclipse Temurin OpenJDK 17.0.21+9 source archive (`OPENJDK_SOURCES.txt`, `.part1`, `.part2`).
+- `components/speakergate/d4f527de6c27/`: `SpeakerGate.zip` (isolated ambient-voice suppression helper).

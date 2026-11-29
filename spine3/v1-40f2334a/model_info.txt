@@ -1,0 +1,18 @@
+SpineEngine3 learned heatmap + level posterior, Viterbi numbering
+corpus_count=371
+seed=1337
+pretraining=none
+opset=17
+canonical_px_per_cm=8
+input_size=dynamic HxW, multiples of 16
+input_channels=grayscale[-4,4] zero outside the rendered image,validmask[0,1]
+outputs=heat[1,1,H/2,W/2],offset[1,2,H/2,W/2],level[1,25,H/2,W/2]
+levels=C1..S1
+epochs=1200
+width=24,40,64,96
+sha256=ce171383aa7ec316cff9eaf09e182fddbf778a8d0cde0042b9879a89e11fde24
+bytes=2281151
+trained_by=S3 (Mac), 2026-08-13
+held_out_score=NONE MEASURED - see S3_LABELLER_ON_DEV_20260814.md; the +5.4% increment is smaller
+held_out_score=than fold noise, so no out-of-fold run was made. Do not quote this model as an improvement.
+predecessor=n=352 sha256 87f452d2699d1675cb850313f0d47aff7ef35ec1930b423d9c7802487fb6d9bc, recoverable at git 4e2bcc3

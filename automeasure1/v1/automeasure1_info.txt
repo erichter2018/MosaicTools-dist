@@ -1,0 +1,55 @@
+name=automeasure1
+head=mask
+architecture=compact U-Net, 4 down / 4 up, base 16
+opset=17
+corpus_count=394
+corpus_studies=333
+corpus_tree_sha256=49c58b0f463505cca6db5dca8abe5d2d402b1176e187b1505de522b501eae22b
+corpus_shipped=2026-09-13 19:17
+seed=1234
+epochs=220
+canonical_px_per_cm=16
+canonical_size=256
+input_channels=2
+input=input:float32[batch,2,256,256]
+outputs=mask:float32[batch,1,256,256];uncertainty:float32[batch,1]
+parameters=1958946
+sha256=c460aeb8a598c890cb298a2fdd75379793d2bf00f6b015e24b1828f78905d882
+bytes=7839788
+latency_median_ms_default=11.6
+latency_p95_ms_default=11.6
+latency_median_ms_1thread=67.0
+latency_p95_ms_1thread=67.3
+latency_budget_ms=150
+
+# BUILD `input`
+# 1. Resample the crop to 16 px/cm using PxPerCmH/PxPerCmV, centred on
+#    the seed click, into a 256x256 window. Bilinear; zero outside the crop.
+# 2. channel 0 = grayscale/255 in [0,1], zeroed where the window left the crop
+#    channel 1 = 1.0 where real captured pixels landed, else 0.0
+# 3. The seed lands at (128, 128) by construction.
+#
+# CONSUME `mask` -- this is the arm swap. Do exactly this:
+# 1. threshold at 0.5
+# 2. connected components; keep the one containing (128, 128).
+#    If the seed pixel is not set, keep the largest component.
+# 3. LEAK GUARDS -- REFUSE (return no measurement) if either holds:
+#      component area > 0.35 of the window, or
+#      component touches any window edge.
+#    These are not optional. Without them a bad mask yields a caliper the length
+#    of the window diagonal (226 mm) instead of a refusal.
+# 4. Cv2.FindContours on the kept component, then ComputeFeretCalipers(contour,
+#    16, 16). Perpendicularity and the t1<=0<=t2 convention
+#    then hold by construction, because that is the same function the app
+#    already uses.
+# 5. Map endpoints back to crop pixels:
+#      crop_x = SeedX + (canon_x - 128) * PxPerCmH / 16
+#      crop_y = SeedY + (canon_y - 128) * PxPerCmV / 16
+#
+# `uncertainty`
+# The model's estimate of its own (1 - Dice). Higher = less sure. It is a WEAK
+# ranking signal, not a calibrated error bar -- the measured out-of-fold
+# Spearman against |delta long axis| is in the matching RESULT_<date>.md and has
+# been under +0.20 in every run so far. Read it before using this as a gate, and
+# do not treat it as a learned refusal policy: the corpus has no negative class
+# to learn one from (a rejected measurement writes no record).
