@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "model_id": "aa1",
+  "backbone_version": "aa1-r1",
+  "backbone_file": "aa1-r1.onnx",
+  "backbone_sha256": "fe8290242fe54e122853297825b12e96c5ef076872857da12a9990f7977f2bec",
+  "backbone_bytes": 22304243,
+  "judge_version": "2026-12-06.1",
+  "judge_file": "judges/aa1_judge_2026-12-06.1.json",
+  "judge_sha256": "85ece359510f54cab15dd5d3433ad7da465ab2df30c0428721740f46622ac0d3",
+  "judge_bytes": 17320,
+  "compatible_backbone_version": "aa1-r1"
+}

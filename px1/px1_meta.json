@@ -1,0 +1,32 @@
+{
+  "model_id": "px1",
+  "version": "px1-r2.1",
+  "created_utc": "2026-12-07T15:04:29Z",
+  "files": {
+    "px1.onnx": {
+      "bytes": 62033050,
+      "sha256": "e41ee5bf3c3379acbb7dd142c798e1910e50ef8db81ac872ca66a216c116ba56"
+    },
+    "px1_tile.onnx": {
+      "bytes": 35714822,
+      "sha256": "6ec537dc3c2973924d8bd2d4d19ee268c212a082d8790f84b45c4e339b0ceefa"
+    },
+    "px1_judge.json": {
+      "bytes": 16234,
+      "sha256": "16fed47012d99d09d707c5286edc275cba6ac0b3410bb4957c0799eeed0d484a"
+    },
+    "px1_prototypes.json": {
+      "bytes": 7931,
+      "sha256": "9b16c318ac32cc520925f99401b8295b496d14e6f9087de62d3f8318f2462870"
+    },
+    "ort_parity_ref.npz": {
+      "bytes": 9156037,
+      "sha256": "4d2f1f4f44bbd6ca9a0ed033cf5cee088486ef246d93c9c479711f326d12e0fc"
+    },
+    "locked_test_report.json": {
+      "bytes": 10517,
+      "sha256": "67da4e3d0fd5cb06d5aae4c1429c0fb7af3ec62f52fe8bf107f1bd0944ca3022"
+    }
+  },
+  "dml_graph_fix": "bit-exact Neg(Neg(x)) before Sigmoid on tube_seg_logits & tile_seg_logits to prevent ORT 1.24.4 DirectML DmlFusedConv from eliding graph outputs"
+}

@@ -1,0 +1,133 @@
+{
+  "version": "re2-r3-judge-v3-monotonic-logit",
+  "created_utc": "2026-12-07T19:08:09Z",
+  "commercial_clean_verified": true,
+  "feature_names": [
+    "logit_s2_prob_c",
+    "logit_s1_prob_c",
+    "s2_malig_logit",
+    "lesion_minus_par_hu_100",
+    "vessel_halo_frac",
+    "organ_halo_frac",
+    "excretory_prob"
+  ],
+  "excluded_confounders": [
+    "slice_thickness_mm",
+    "kvp",
+    "z_pos_mm",
+    "kidney_side",
+    "dist_to_pole_mm"
+  ],
+  "heads": {
+    "simple_cyst": {
+      "feature_names": [
+        "logit_s2_prob_c",
+        "logit_s1_prob_c",
+        "s2_malig_logit",
+        "lesion_minus_par_hu_100",
+        "vessel_halo_frac",
+        "organ_halo_frac",
+        "excretory_prob"
+      ],
+      "coef": [
+        0.40479,
+        0.254067,
+        -0.127836,
+        0.0,
+        -0.626978,
+        0.0,
+        0.0
+      ],
+      "intercept": -1.919581,
+      "platt_a": 1.028699,
+      "platt_b": -0.433998,
+      "threshold": 0.55,
+      "cal_stats": {
+        "threshold": 0.55,
+        "oof_lesion_recall": 0.6129,
+        "oof_hit_lesions": 76,
+        "oof_total_lesions": 124,
+        "oof_fp_per_scan": 0.1733,
+        "oof_neg_spec": 0.9893,
+        "raw_s2_cand_auc": 0.8915,
+        "oof_judge_cand_auc": 0.9228,
+        "n_cand_pos": 245,
+        "n_cand_neg": 3281
+      }
+    },
+    "complex_solid_mass": {
+      "feature_names": [
+        "logit_s2_prob_c",
+        "logit_s1_prob_c",
+        "s2_malig_logit",
+        "lesion_minus_par_hu_100",
+        "vessel_halo_frac",
+        "organ_halo_frac",
+        "excretory_prob"
+      ],
+      "coef": [
+        0.514584,
+        0.127455,
+        0.0,
+        0.138096,
+        -1.860666,
+        -1.5,
+        0.0
+      ],
+      "intercept": -0.181985,
+      "platt_a": 1.051611,
+      "platt_b": -0.498631,
+      "threshold": 0.6,
+      "cal_stats": {
+        "threshold": 0.6,
+        "oof_lesion_recall": 0.66,
+        "oof_hit_lesions": 99,
+        "oof_total_lesions": 150,
+        "oof_fp_per_scan": 0.1218,
+        "oof_neg_spec": 0.9923,
+        "raw_s2_cand_auc": 0.8461,
+        "oof_judge_cand_auc": 0.8549,
+        "n_cand_pos": 307,
+        "n_cand_neg": 2455
+      }
+    },
+    "renal_stone": {
+      "feature_names": [
+        "logit_s2_prob_c",
+        "logit_s1_prob_c",
+        "s2_malig_logit",
+        "lesion_minus_par_hu_100",
+        "vessel_halo_frac",
+        "organ_halo_frac",
+        "excretory_prob"
+      ],
+      "coef": [
+        0.426257,
+        0.190189,
+        0.0,
+        0.171912,
+        -0.5,
+        0.0,
+        -2.0
+      ],
+      "intercept": -0.687692,
+      "platt_a": 1.026846,
+      "platt_b": -0.584969,
+      "threshold": 0.63,
+      "cal_stats": {
+        "threshold": 0.63,
+        "oof_lesion_recall": 0.7716,
+        "oof_hit_lesions": 250,
+        "oof_total_lesions": 324,
+        "oof_fp_per_scan": 0.1176,
+        "oof_neg_spec": 0.986,
+        "raw_s2_cand_auc": 0.9682,
+        "oof_judge_cand_auc": 0.9724,
+        "n_cand_pos": 393,
+        "n_cand_neg": 3705,
+        "oof_excr_spec": 0.9737,
+        "oof_vasc_spec": 0.9726
+      }
+    }
+  }
+}

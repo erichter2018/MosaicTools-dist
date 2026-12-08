@@ -1,0 +1,178 @@
+{
+  "model_id": "fa2",
+  "created_utc": "2026-12-07T17:52:14Z",
+  "task": "Full-Resolution Abdominal Free Air / Pneumoperitoneum & PVG Detection",
+  "architecture": "FA2FullResNet (4-stream DirectML-safe: fine_3d [32,6,32,48,48] @ (1.25,0.70,0.70)mm GroupNorm3D+SE3DLinear + tri-planar ax/cor/sag [32,4,128,128] @ 0.65mm shared ConvNeXt-Femto + whole-abdomen macro_ax [32,5,192,192] w/ Gaussian reticle ch4 + 22 confounder-free 3D abdominal physics scalars + <0.5% ZeroInit adapters)",
+  "zero_merlin_verified": true,
+  "excluded_datasets": [
+    "Merlin",
+    "cohort100_air"
+  ],
+  "dataset_licenses": {
+    "BodyMaps/CancerVerse": "CC-BY-NC-ND-4.0",
+    "CT-RATE": "CC-BY-NC-SA-4.0",
+    "RSNA23": "RSNA-2023-NonCommercial",
+    "TotalSegV3": "CC-BY-4.0",
+    "AMOS22": "CC-BY-4.0"
+  },
+  "note_license_nd": "Training/evaluation cohort includes BodyMaps/CancerVerse (CC-BY-NC-ND-4.0, NonCommercial-NoDerivatives), CT-RATE (CC-BY-NC-SA-4.0), and RSNA23 (RSNA-2023-NonCommercial; auxiliary evaluation slice only, excluded from binary free-air loss). Weights are strictly for internal non-commercial research/evaluation only and must NOT be commercially redistributed or shared as derivative weights outside permitted CC-BY-NC-ND-4.0 terms.",
+  "resolution_contract": {
+    "fine_3d_shape": [
+      32,
+      6,
+      32,
+      48,
+      48
+    ],
+    "fine_3d_spacing_mm": [
+      1.25,
+      0.7,
+      0.7
+    ],
+    "views_2d_shape": [
+      32,
+      4,
+      128,
+      128
+    ],
+    "views_2d_spacing_mm": 0.65,
+    "macro_ax_shape": [
+      32,
+      5,
+      192,
+      192
+    ],
+    "physics_dim": 22,
+    "static_batch": 32
+  },
+  "training_best": {
+    "round": "R1",
+    "epoch": 10,
+    "tag": "EMA",
+    "val_metrics": {
+      "auc_all": 0.8901,
+      "auc_cv": 0.8474,
+      "sens95_all": 0.7586,
+      "sens95_cv": 0.7241,
+      "pnb_spec": 1.0,
+      "loc_top1": 0.9655,
+      "thr95_all": 0.9638,
+      "rsna_aux_fire": "0/7",
+      "comp": 0.8278
+    }
+  },
+  "invariants": {
+    "total_params": 7405102,
+    "adapter_params": 16318,
+    "adapter_pct": 0.22,
+    "groupnorm_layers": 25,
+    "batchnorm_layers": 0
+  },
+  "onnx_audit": {
+    "file": "fa2.onnx",
+    "size_mb": 28.48,
+    "sha256": "b355b914609620f4e881c963878864e805fcb193fc4f643dce738e33c4a49ae5",
+    "opset": 17,
+    "dtype": "FP32",
+    "static_batch": 32,
+    "input_shapes": {
+      "fine_3d": [
+        32,
+        6,
+        32,
+        48,
+        48
+      ],
+      "ax": [
+        32,
+        4,
+        128,
+        128
+      ],
+      "cor": [
+        32,
+        4,
+        128,
+        128
+      ],
+      "sag": [
+        32,
+        4,
+        128,
+        128
+      ],
+      "macro_ax": [
+        32,
+        5,
+        192,
+        192
+      ],
+      "phys_vec": [
+        32,
+        22
+      ]
+    },
+    "output_shapes": {
+      "free_air_logit": [
+        32,
+        1
+      ],
+      "subtype_logits": [
+        32,
+        5
+      ],
+      "candidate_embedding": [
+        32,
+        64
+      ]
+    },
+    "n_nodes": 1078,
+    "batchnorm_ops": 0,
+    "resize_ops": 0,
+    "5d_resize_ops": 0,
+    "upsample_ops": 0,
+    "fp16_initializers": 0,
+    "fp16_casts": 0,
+    "conv_to_sigmoid_pairs": 0,
+    "bk_reshape_ops": 0
+  },
+  "ort_parity_max_abs_diff": 8.58306884765625e-06,
+  "ort_parity_real_val_scans": [
+    {
+      "tag": "val_pos",
+      "study_id": "CV_CV_00009353",
+      "n_cands": 32,
+      "diff_free_air_logit": 3.0994415283203125e-06,
+      "diff_subtype_logits": 8.58306884765625e-06,
+      "diff_cand_emb": 7.152557373046875e-07
+    },
+    {
+      "tag": "val_neg",
+      "study_id": "CV_CV_00004908",
+      "n_cands": 32,
+      "diff_free_air_logit": 7.62939453125e-06,
+      "diff_subtype_logits": 6.9141387939453125e-06,
+      "diff_cand_emb": 5.234032869338989e-07
+    }
+  ],
+  "cpu4_ort_b32_ms": 404.4,
+  "gpu_b32_ms": 9.1,
+  "judge_file": "fa2_judge.json",
+  "judge_sha256": "0bd7296a55b0bbb9b5e38a1db1ed19aebbc66900245505c24228f0c449101b06",
+  "parity_ref_file": "ort_parity_ref.npz",
+  "parity_ref_sha256": "e31aa4f9e49c62c3192345236fe0c6bb75a67eb5b6c7a67dc3c4a38435907c87",
+  "operating_threshold_95spec": 0.58974,
+  "operating_threshold_98spec": 0.72225,
+  "cal_metrics": {
+    "n_cal": 88,
+    "n_pos": 20,
+    "n_neg": 68,
+    "cal_auc_all": 0.8096,
+    "cal_auc_cv": 0.7934,
+    "cal_neg_source_auc_cv_vs_ext": 0.5719,
+    "cal_sens_at_95spec": 0.7,
+    "cal_spec_at_95spec": 0.9412,
+    "cal_sens_at_98spec": 0.6,
+    "cal_spec_at_98spec": 0.9706
+  }
+}

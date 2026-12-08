@@ -1,0 +1,180 @@
+{
+  "model_id": "bd1-r2",
+  "created_utc": "2026-12-07T16:12:24Z",
+  "architecture": "BD1NetR2_ResUNet3D_SE_DilatedContext_SegGuidedDualPool",
+  "onnx_file": "bd1.onnx",
+  "judge_file": "bd1_judge.json",
+  "parity_file": "ort_parity_ref.npz",
+  "resolution_mm": [
+    0.75,
+    0.75,
+    0.75
+  ],
+  "crop_shape": [
+    96,
+    96,
+    96
+  ],
+  "fov_mm": [
+    72.0,
+    72.0,
+    72.0
+  ],
+  "input_contract": {
+    "name": "vol",
+    "dtype": "float32",
+    "shape": [
+      1,
+      7,
+      96,
+      96,
+      96
+    ],
+    "channels": [
+      "ch0: Soft Tissue W400/L40 -> clip((HU+160)/400, 0, 1)",
+      "ch1: Biliary/Cholesterol Stone W200/L40 -> clip((HU+60)/200, 0, 1)",
+      "ch2: Bone/Calcified Stone W1500/L400 -> clip((HU+350)/1500, 0, 1)",
+      "ch3: Metal Clip W3000/L1000 -> clip((HU+500)/3000, 0, 1)",
+      "ch4: Calcified Stone Cue -> clip((HU-120)/1000, 0, 1) * (HU < 1800)",
+      "ch5: Surgical Clip/Metal Cue -> clip((HU-1500)/1500, 0, 1)",
+      "ch6: Bile Fluid Lumen Cue -> exp(-((HU-8)/18)^2)"
+    ]
+  },
+  "output_contract": {
+    "stone_mask_logits": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        1,
+        96,
+        96,
+        96
+      ],
+      "prob_threshold": 0.3
+    },
+    "biliary_logits": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        3
+      ],
+      "order": [
+        "has_stone",
+        "has_panc_obstruction",
+        "has_clips"
+      ]
+    }
+  },
+  "calibration": {
+    "model_id": "bd1-r2",
+    "calibration_split": "cal (Platt) + val+cal (operating quantiles); ZERO locked_test peeking",
+    "platt": {
+      "stone": {
+        "scale": 0.820079,
+        "bias": -2.19777
+      },
+      "panc_obstruction": {
+        "scale": 0.516993,
+        "bias": 0.669052
+      },
+      "clips": {
+        "scale": 0.827216,
+        "bias": -0.971255
+      }
+    },
+    "thresholds": {
+      "stone": {
+        "spec98": 0.713342,
+        "spec95": 0.472117,
+        "spec92": 0.144539,
+        "youden": 0.065433
+      },
+      "panc_obstruction": {
+        "spec98": 0.454201,
+        "spec95": 0.093119,
+        "spec92": 0.068008,
+        "youden": 0.08
+      },
+      "clips": {
+        "spec98": 0.365046,
+        "spec95": 0.215673,
+        "spec92": 0.076846,
+        "youden": 0.36
+      }
+    },
+    "thresholds_cal_only": {
+      "stone": {
+        "spec98": 0.506665,
+        "spec95": 0.401387,
+        "spec92": 0.104463,
+        "youden": 0.13
+      },
+      "panc_obstruction": {
+        "spec98": 0.421356,
+        "spec95": 0.097876,
+        "spec92": 0.06387,
+        "youden": 0.07
+      },
+      "clips": {
+        "spec98": 0.442759,
+        "spec95": 0.210125,
+        "spec92": 0.039894,
+        "youden": 0.36
+      }
+    },
+    "stone_mask_prob_threshold": 0.3,
+    "recommended_operating_point": {
+      "stone_high_spec": 0.472117,
+      "stone_ultra_spec": 0.713342,
+      "stone_balanced": 0.065433,
+      "panc_obstruction": 0.093119,
+      "clips": 0.36
+    }
+  },
+  "datasets": {
+    "MSWAL": "CC BY-NC 4.0 (484 CTs, 3D gallstone & pancreatic cancer masks)",
+    "TotalSegV3": "CC BY 4.0 (hepatobiliary corridor & gallbladder controls)",
+    "AMOS22": "CC BY 4.0 (train_core-only clean gallbladder/biliary controls)",
+    "non_merlin_clean": true
+  },
+  "onnx_audit": {
+    "opset": 17,
+    "static_batch": true,
+    "input_shape": [
+      1,
+      7,
+      96,
+      96,
+      96
+    ],
+    "op_counts": {
+      "Conv": 37,
+      "Sigmoid": 34,
+      "Mul": 31,
+      "Add": 8,
+      "ReduceMean": 11,
+      "Concat": 5,
+      "ConvTranspose": 3,
+      "ReduceMax": 5,
+      "Constant": 1,
+      "Sub": 1,
+      "Gemm": 2
+    },
+    "batchnorm_count": 0,
+    "resize_5d_count": 0,
+    "bk_reshape_count": 0,
+    "fp16_initializers": 0,
+    "size_mb": 7.36,
+    "sha256": "7acef398874be32d3c477622125f5691c26349d84ee01302a6f7201ad56e805e",
+    "ort_max_abs_diff_mask": 1.526e-05,
+    "ort_max_abs_diff_cls": 4.77e-06,
+    "ort_max_abs_diff": 1.526e-05,
+    "parity_pass": true,
+    "latency_ms_cpu_4t_median": 431.6,
+    "latency_ms_cpu_4t_p95": 436.3,
+    "latency_pass_1500ms": true,
+    "directml_safe": true
+  },
+  "best_epoch": 57,
+  "bn_recalibrated": false
+}

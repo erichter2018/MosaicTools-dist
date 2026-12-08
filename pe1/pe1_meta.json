@@ -1,0 +1,121 @@
+{
+  "model_id": "pe1-r1",
+  "architecture": "Stage1 PE1Stage1FPN ([B,9,320,320], GroupNorm8, 0 Resize) + Stage2 PE1Stage2Net (40^3 GroupNorm3D + ConvNeXt-Femto 3-view + <2% ZeroInitAdapters)",
+  "created_utc": "2026-12-07T10:34:19Z",
+  "stage1_best_epoch": 18,
+  "stage1_val_metrics": {
+    "s1_val_auc": 0.79,
+    "s1_cen_rec90": 0.7895,
+    "s1_fumpe_hit": 1.0,
+    "s1_comp": 0.8213
+  },
+  "stage2_best_epoch": 10,
+  "stage2_best_tag": "RAW",
+  "stage2_val_metrics": {
+    "val_auc": 0.7795,
+    "cen_sens": 0.8421,
+    "s95": 0.3768,
+    "s92": 0.4493,
+    "mot_spec": 0.95,
+    "chr_auc": 0.5462,
+    "fumpe_hit": 1.0,
+    "comp": 0.71
+  },
+  "judge_file": "pe1_judge.json",
+  "judge_sha256": "4a612146c4fd4d637a858142e9dbb38cf9f512fa3b2cb5120d6e1e51ec1a6408",
+  "judge_size_kb": 3.38,
+  "cal_metrics": {
+    "cal_n_studies": 121,
+    "cal_n_pos": 68,
+    "cal_n_neg": 53,
+    "cal_oof_scan_auc": 0.6715,
+    "cal_oof_central_vs_neg_auc": 0.8858,
+    "cal_oof_sens_at_95spec": 0.25,
+    "cal_oof_spec_at_95thr": 0.9434,
+    "cal_oof_cen_sens_at_92thr": 0.6316,
+    "best_C": 0.01,
+    "monotonic_constrained": true
+  },
+  "operating_threshold": 0.7232,
+  "chest_operating_threshold": 0.7048,
+  "continual_learning": {
+    "anchor_replay_bank": "/workspace/pe1_20261206/anchor_replay_bank",
+    "base_embeddings_parquet": "/workspace/pe1_20261206/base_embeddings.parquet",
+    "base_embeddings_npz": "/workspace/pe1_20261206/base_embeddings.npz",
+    "golden_eval_set": "/workspace/pe1_20261206/golden_eval_set"
+  },
+  "invariants": {
+    "stage1_params": 3509757,
+    "stage2_params": 5356208,
+    "stage2_adapter_params": 30564,
+    "stage2_adapter_pct": 0.571,
+    "stage1_groupnorm_layers": 8,
+    "stage2_groupnorm_layers": 10,
+    "batchnorm_layers": 0
+  },
+  "graph_s1": {
+    "path": "/workspace/pe1_20261206/exports/pe1_stage1.onnx",
+    "bn_nodes": 0,
+    "resize_nodes": 0,
+    "suspicious_reshapes": 0,
+    "total_nodes": 324,
+    "op_counts_top": {
+      "Constant": 60,
+      "Mul": 53,
+      "Conv": 49,
+      "Add": 35,
+      "Transpose": 32,
+      "LayerNormalization": 17,
+      "Reshape": 16,
+      "Div": 12,
+      "Erf": 12,
+      "Sigmoid": 9,
+      "InstanceNormalization": 8,
+      "Shape": 8
+    }
+  },
+  "graph_s2": {
+    "path": "/workspace/pe1_20261206/exports/pe1-r1.onnx",
+    "bn_nodes": 0,
+    "resize_nodes": 0,
+    "suspicious_reshapes": 0,
+    "total_nodes": 841,
+    "op_counts_top": {
+      "Constant": 142,
+      "Mul": 140,
+      "Conv": 131,
+      "Transpose": 102,
+      "Add": 95,
+      "LayerNormalization": 60,
+      "Div": 37,
+      "Erf": 36,
+      "Reshape": 20,
+      "Gemm": 18,
+      "Sigmoid": 17,
+      "Shape": 11
+    }
+  },
+  "stage1_onnx_file": "pe1_stage1.onnx",
+  "stage1_onnx_sha256": "38faaf8c27e38d6b757bb81dc0e2a87b9b66293ee0e86bba08d0a3fd65ee50a7",
+  "stage1_onnx_size_mb": 13.45,
+  "stage2_onnx_file": "pe1-r1.onnx",
+  "stage2_onnx_sha256": "79a58c09fa92161c0837f545872f99ecf7c02e0bff3ff0e7edd2f9251f304315",
+  "stage2_onnx_size_mb": 20.63,
+  "parity": {
+    "max_abs_diff": 2.288818359375e-05,
+    "diff_hm": 2.288818359375e-05,
+    "diff_vc": 2.288818359375e-05,
+    "diff_sl": 1.430511474609375e-06,
+    "diff_pe": 1.6748905181884766e-05,
+    "diff_cen": 1.7642974853515625e-05,
+    "diff_chr": 9.2238187789917e-06,
+    "diff_mim": 1.2218952178955078e-05,
+    "diff_emb": 1.7955899238586426e-06,
+    "cpu4_stage1_6x16_ms": 1333.0,
+    "cpu4_stage2_b16_ms": 164.2,
+    "cpu4_total_s": 1.497
+  },
+  "parity_ref_file": "ort_parity_ref.npz",
+  "judge_version": "pe1-r1-judge-2026-12-07.2-mono",
+  "triage_operating_threshold": 0.6681
+}

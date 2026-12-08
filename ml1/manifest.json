@@ -1,0 +1,18 @@
+{
+  "model_id": "ml1",
+  "context_version": "ml1-tip-r1",
+  "context_file": "ml1_tip.onnx",
+  "context_bytes": 61878760,
+  "context_sha256": "59e1499ba22e4dce5c68f64f9d3b20bd1a8be751f9244185949f0604d4630207",
+  "backbone_version": "ml1-r1",
+  "backbone_file": "https://github.com/erichter2018/MosaicTools-dist/releases/download/model-ml1-r1/ml1.onnx",
+  "backbone_bytes": 203974084,
+  "backbone_sha256": "ac782a566872351ae58a7a1a749e4fb0210bbe9152fa906a4cea3dc35c396abd",
+  "judge_version": "ml1-v1-judge-2026-12-07",
+  "judge_file": "ml1_judge.json",
+  "judge_bytes": 15960,
+  "judge_sha256": "fdc78218c4c34ef451b429609e1f5a01cfd2bdf5442305b249c368458f240db5",
+  "min_app_version": "6.6.0",
+  "schema_version": 1,
+  "compatible_backbone_version": "ml1-r1"
+}

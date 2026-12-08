@@ -1,0 +1,91 @@
+{
+  "model_id": "ta2-r1",
+  "created_utc": "2026-12-07T15:19:57Z",
+  "architecture": "Unified Full-Res TA2FullResNet (fine_3d 0.70mm 32x48x48 GroupNorm3D + Tri-Planar 0.65mm 128x128 ConvNeXt-Femto + Whole-Thorax Reticle macro_ax 192x192 + 16 Confounder-Free Physics + <1.5% ZeroInitAdapters)",
+  "provenance_zero_merlin": {
+    "merlin_studies": 0,
+    "datasets": [
+      "CT-RATE (CC BY-NC-SA 4.0)",
+      "LIDC_IDRI (CC BY 3.0)",
+      "TotalSegmentator v3 (CC BY 4.0)",
+      "AMOS22/cohort100 (CC BY 4.0/CC0)",
+      "ChestPathCT5-S100 (CC0 1.0, external OOD locked_test)"
+    ]
+  },
+  "resolution_contract": {
+    "working_grid_in_plane_mm_median": 0.911,
+    "fine3d_spacing_mm": [
+      1.25,
+      0.7,
+      0.7
+    ],
+    "triplanar_spacing_mm": 0.65,
+    "coarse_stage1_downsampling": false
+  },
+  "training_best": {
+    "round": "R1",
+    "epoch": 6,
+    "tag": "RAW",
+    "val_metrics": {
+      "auc_any": 0.9214,
+      "auc_ptx": 0.9643,
+      "auc_pmed": 0.6362,
+      "rec95": 0.7143,
+      "ptx95": 0.8333,
+      "pmed95": 0.0,
+      "tube_sp": 0.6667,
+      "thr95": 0.5729,
+      "thr97": 0.8193,
+      "comp": 0.8097
+    }
+  },
+  "invariants": {
+    "total_params": 7404513,
+    "adapter_params": 16318,
+    "adapter_pct": 0.22,
+    "groupnorm_layers": 25,
+    "batchnorm_layers": 0
+  },
+  "onnx_audit": {
+    "audit": {
+      "file": "ta2-r1.onnx",
+      "size_mb": 28.47,
+      "sha256": "0833813432f01807aa93063cf9cde49b682baef3f6fb06970fcbbea10729a946",
+      "opset": 17,
+      "n_nodes": 1054,
+      "batchnorm_ops": 0,
+      "resize_ops": 0,
+      "5d_resize_ops": 0,
+      "bk_reshape_ops": 0
+    },
+    "max_abs_diff": 1.9073486328125e-06,
+    "diffs": {
+      "diff_air_logit": 1.9073486328125e-06,
+      "diff_class_logits": 1.430511474609375e-06,
+      "diff_cand_emb": 1.4901161193847656e-07
+    },
+    "cpu4_b16_ms": 245.7,
+    "cpu4_full_scan_32cands_tta_ms": 584.7,
+    "gpu_b16_ms": 11.6,
+    "gpu_full_scan_32cands_tta_ms": 27.6
+  },
+  "judge_file": "ta2_judge.json",
+  "judge_sha256": "b3f3319aab143fc833457130cf3f6ca5da7a4bda8be77ce401ac278e5cad116d",
+  "judge_size_kb": 11.49,
+  "parity_ref_file": "ort_parity_ref.npz",
+  "parity_ref_sha256": "a84172fc8184fce243e5454de68c13be406d1993417b79df6b2210982120ac90",
+  "operating_threshold": 0.39222,
+  "operating_threshold_95spec": 0.21233,
+  "operating_threshold_98spec": 0.43197,
+  "cal_metrics": {
+    "n_cal": 125,
+    "n_pos": 19,
+    "n_neg": 106,
+    "cal_auc": 0.8977,
+    "cal_rec_at_op_thr": 0.6316,
+    "cal_spec_at_op_thr": 0.9623,
+    "cal_rec_at_95spec": 0.6316,
+    "cal_rec_at_98spec": 0.6316,
+    "best_C": 0.15
+  }
+}

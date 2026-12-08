@@ -1,0 +1,66 @@
+{
+  "model_id": "bd1-r2",
+  "calibration_split": "cal (Platt) + val+cal (operating quantiles); ZERO locked_test peeking",
+  "platt": {
+    "stone": {
+      "scale": 0.820079,
+      "bias": -2.19777
+    },
+    "panc_obstruction": {
+      "scale": 0.516993,
+      "bias": 0.669052
+    },
+    "clips": {
+      "scale": 0.827216,
+      "bias": -0.971255
+    }
+  },
+  "thresholds": {
+    "stone": {
+      "spec98": 0.713342,
+      "spec95": 0.472117,
+      "spec92": 0.144539,
+      "youden": 0.065433
+    },
+    "panc_obstruction": {
+      "spec98": 0.454201,
+      "spec95": 0.093119,
+      "spec92": 0.068008,
+      "youden": 0.08
+    },
+    "clips": {
+      "spec98": 0.365046,
+      "spec95": 0.215673,
+      "spec92": 0.076846,
+      "youden": 0.36
+    }
+  },
+  "thresholds_cal_only": {
+    "stone": {
+      "spec98": 0.506665,
+      "spec95": 0.401387,
+      "spec92": 0.104463,
+      "youden": 0.13
+    },
+    "panc_obstruction": {
+      "spec98": 0.421356,
+      "spec95": 0.097876,
+      "spec92": 0.06387,
+      "youden": 0.07
+    },
+    "clips": {
+      "spec98": 0.442759,
+      "spec95": 0.210125,
+      "spec92": 0.039894,
+      "youden": 0.36
+    }
+  },
+  "stone_mask_prob_threshold": 0.3,
+  "recommended_operating_point": {
+    "stone_high_spec": 0.472117,
+    "stone_ultra_spec": 0.713342,
+    "stone_balanced": 0.065433,
+    "panc_obstruction": 0.093119,
+    "clips": 0.36
+  }
+}

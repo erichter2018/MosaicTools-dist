@@ -1,0 +1,55 @@
+{
+ "grid_mm": 1.5,
+ "size": 384,
+ "fill_hu": -1024,
+ "windows": [
+  [
+   40,
+   400
+  ],
+  [
+   -600,
+   1500
+  ],
+  [
+   400,
+   1800
+  ]
+ ],
+ "orientation": "radiological: patient right = image left",
+ "plane": "standard axial only",
+ "untrusted": [
+  "azygos_vein",
+  "common_hepatic_artery",
+  "gastrocolic_trunk",
+  "gastroduodenal_artery",
+  "gonadal_vein_left",
+  "gonadal_vein_right",
+  "ileocolic_artery",
+  "ileocolic_vein",
+  "inferior_mesenteric_artery",
+  "inferior_mesenteric_vein",
+  "left_colic_artery",
+  "left_colic_vein",
+  "left_gastric_artery",
+  "left_gastric_vein",
+  "mandible",
+  "middle_colic_artery",
+  "middle_colic_vein",
+  "proper_hepatic_artery",
+  "renal_artery_left",
+  "renal_artery_right",
+  "right_colic_artery",
+  "right_colic_vein",
+  "right_gastroepiploic_artery",
+  "right_gastroepiploic_vein",
+  "sigmoid_artery",
+  "sigmoid_vein",
+  "splenic_artery",
+  "superior_mesenteric_vein",
+  "superior_rectal_artery",
+  "superior_rectal_vein"
+ ],
+ "classes_offset": 1,
+ "note": "HU -> resample to grid_mm/px -> centre on size x size (fill_hu outside) -> one 0..1 channel per window (clip((hu - (level - width/2)) / width)). Output class c>0 = names[c-1]."
+}

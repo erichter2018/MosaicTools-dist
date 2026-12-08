@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "ao1",
+  "backbone_version": "ao1-r3",
+  "backbone_file": "ao1.onnx",
+  "backbone_sha256": "56cb09a32c86fe057f0d492754ac1f61015868ee3e980b82a0fe0a3cdd08525d",
+  "backbone_bytes": 52987528
+}

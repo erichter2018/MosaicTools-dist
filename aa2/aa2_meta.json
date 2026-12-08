@@ -1,0 +1,68 @@
+{
+  "model_id": "aa2-r1",
+  "architecture": "Stage1 AA2Context3D (static 1x7x96x128x128) + Stage2 AA2CandidateNet (48^3 GroupNorm3D + ConvNeXt-Femto 3-view + <2% ZeroInitAdapters)",
+  "created_utc": "2026-12-07T01:10:10Z",
+  "best_epoch": 9,
+  "best_tag": "EMA",
+  "val_metrics": {
+    "comp": 0.7681,
+    "auc_all": 0.8714,
+    "rec_at_96spec": 0.6667,
+    "auc_abd": 0.883,
+    "rec_abd96": 0.7419,
+    "rec_snp96": 0.625,
+    "spec_hm": 0.9,
+    "auc_chest": 0.848,
+    "thr_abd96": 0.8616
+  },
+  "stage1_onnx_file": "aa2_ctx.onnx",
+  "stage1_onnx_sha256": "e3b8eaa2f3a0f64296449c29e1e5fb6c043f1eaf79e5a815f36a29ce0ad39669",
+  "stage1_onnx_size_mb": 11.17,
+  "stage2_onnx_file": "aa2-r1.onnx",
+  "stage2_onnx_sha256": "b8f99559384c2a3f2e36785eeb46ac90064909a790c3b7ae109a9e45a1b3a8e5",
+  "stage2_onnx_size_mb": 36.77,
+  "judge_file": "aa2_judge.json",
+  "judge_sha256": "446c4a7260eaa2247e349d898c2805569def07c7094c55b16086cfb68933f96e",
+  "judge_size_kb": 18.37,
+  "parity_ref_file": "ort_parity_ref.npz",
+  "parity": {
+    "max_abs_diff": 1.9073486328125e-05,
+    "diff_ctx": 1.9073486328125e-05,
+    "diff_air": 8.344650268554688e-07,
+    "diff_cls": 2.8312206268310547e-06,
+    "diff_emb": 4.805624485015869e-07,
+    "cpu4_stage1_ms": 241.7,
+    "cpu4_stage2_b16_ms": 388.5
+  },
+  "cpu_refit_verify_sec": 3.638,
+  "invariants": {
+    "stage1_params": 2917184,
+    "stage2_params": 9579929,
+    "stage2_adapter_params": 65547,
+    "stage2_adapter_pct": 0.684,
+    "stage1_groupnorm_layers": 20,
+    "stage2_groupnorm_layers": 19,
+    "batchnorm_layers": 0
+  },
+  "cal_metrics": {
+    "cal_n_studies": 229,
+    "cal_n_pos": 95,
+    "cal_n_neg": 134,
+    "cal_scan_auc": 0.8981,
+    "cal_recall_at_thr": 0.6105,
+    "cal_spec_at_thr": 0.9627,
+    "cal_snp_recall_at_thr": 0.5,
+    "cal_ece": 0.0861,
+    "best_C": 0.05,
+    "refit_cpu_sec": 3.857
+  },
+  "operating_threshold": 0.7302,
+  "continual_learning": {
+    "base_embeddings_npz": "/workspace/aa2_20261206/base_embeddings.npz",
+    "base_embeddings_parquet": "/workspace/aa2_20261206/base_embeddings.parquet",
+    "anchor_replay_bank": "/workspace/aa2_20261206/anchor_replay_bank",
+    "golden_eval_set": "/workspace/aa2_20261206/golden_eval_set"
+  },
+  "judge_version": "aa2-r1-judge-2026-12-06.2",
+  "chest_operating_threshold": 0.45
+}

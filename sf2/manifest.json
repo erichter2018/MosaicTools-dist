@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "model_id": "sf2",
+  "context_version": "sf2-proposer-r2",
+  "context_file": "sf2_proposer.onnx",
+  "context_sha256": "a0ea071cad5878125913b15e20f1c2455b358d4c2e08fc0dc773c380fb38b85b",
+  "context_bytes": 24369595,
+  "backbone_version": "sf2-r2",
+  "backbone_file": "sf2-r2.onnx",
+  "backbone_sha256": "9f532bf35ada7a2bc11059e7c3cb0425eaa3f4564957abe572e6a85fc4220882",
+  "backbone_bytes": 38031251,
+  "judge_version": "sf2-r2-judge-2026-12-07.1",
+  "judge_file": "sf2_judge.json",
+  "judge_sha256": "e9353cf39d7394911c0cab434b34842d9ee45e8e8ef033d90d0b7994e98f836a",
+  "judge_bytes": 2017,
+  "compatible_backbone_version": "sf2-r2"
+}

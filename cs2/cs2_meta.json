@@ -1,0 +1,116 @@
+{
+  "model_id": "CS2",
+  "version": "2.0",
+  "created_utc": "2026-12-07T09:22:21Z",
+  "architecture": {
+    "stage1": "CS2Stage1FPN_Stride2_20_36_64_112_ZeroBN_ConvTranspose3d_ViterbiDP",
+    "stage2": "CS2Stage2Dual_StaticB8_Cube48_1p35mm_7ThinViews128_0p625mm_ConvNeXtFemto_CrossLevelAttn",
+    "zero_batchnorm": true,
+    "zero_5d_resize": true,
+    "zero_bk_reshape": true
+  },
+  "stage1_onnx": "cs2_stage1.onnx",
+  "stage1_sha256": "206839d455c71e6958d8dc53486a26349d942a89191eed583006268fdc7df13d",
+  "stage2_onnx": "cs2-r1.onnx",
+  "stage2_sha256": "e10ef8841ccd0d2c0aa5099746247f9a3867d96e0a76c48f8031ec96f6b94500",
+  "judge_file": "cs2_judge.json",
+  "judge_sha256": "7df6b7d6772bb40de4fbcdc774f19753241f34577040efbef80febdbb9944c53",
+  "judge_size_kb": 14.84,
+  "excluded_confounders": [
+    "cohort_id",
+    "kernel_hp_std",
+    "num_slices",
+    "orig_dx_mm",
+    "orig_dz_mm",
+    "patient_fov_mm"
+  ],
+  "operating_thresholds_cal": {
+    "spec95": 0.744284,
+    "spec93": 0.73669,
+    "spec90": 0.686985
+  },
+  "vert_platt_calibration": [
+    {
+      "vert": "C1",
+      "a": 0.474889,
+      "b": -1.485058
+    },
+    {
+      "vert": "C2",
+      "a": 0.766264,
+      "b": -1.165593
+    },
+    {
+      "vert": "C3",
+      "a": 0.662747,
+      "b": -1.74396
+    },
+    {
+      "vert": "C4",
+      "a": 0.610823,
+      "b": -1.331757
+    },
+    {
+      "vert": "C5",
+      "a": 0.626307,
+      "b": -1.164145
+    },
+    {
+      "vert": "C6",
+      "a": 0.625981,
+      "b": -0.773409
+    },
+    {
+      "vert": "C7",
+      "a": 0.490594,
+      "b": -0.831442
+    }
+  ],
+  "invariants": {
+    "zero_batchnorm": true,
+    "params_total": 9561153,
+    "params_adapter": 21168,
+    "adapter_pct": 0.2214
+  },
+  "onnx_metrics": {
+    "stage1": {
+      "onnx_path": "/workspace/cs2_20261206/exports/cs2_stage1.onnx",
+      "size_mb": 8.926,
+      "opset": 17,
+      "n_nodes": 337,
+      "zero_batchnorm": true,
+      "zero_5d_resize": true,
+      "zero_bk_reshape": true,
+      "n_reshapes_total": 54,
+      "max_abs_diff_pt_vs_ort": 1.2516975402832031e-05,
+      "max_prob_diff_pt_vs_ort": 1.2516975402832031e-05,
+      "max_logit_diff_pt_vs_ort": 0.00042057037353515625,
+      "offset_diff_pt_vs_ort": 2.7626752853393555e-05,
+      "cpu_4t_sec": 0.2537
+    },
+    "stage2": {
+      "onnx_path": "/workspace/cs2_20261206/exports/cs2-r1.onnx",
+      "size_mb": 38.369,
+      "opset": 17,
+      "n_nodes": 8089,
+      "zero_batchnorm": true,
+      "zero_5d_resize": true,
+      "zero_bk_reshape": true,
+      "n_reshapes_total": 38,
+      "max_abs_diff_pt_vs_ort": 1.0132789611816406e-06,
+      "max_raw_diff_pt_vs_ort": 3.635883331298828e-06,
+      "fx_prob_diff_pt_vs_ort": 7.748603820800781e-07,
+      "per_out_diff": {
+        "fx_logit": 3.635883331298828e-06,
+        "p_hardware": 4.470348358154297e-08,
+        "p_degen_mimic": 1.0132789611816406e-06,
+        "fx_hm_3d": 4.172325134277344e-07,
+        "candidate_embedding": 3.0994415283203125e-06
+      },
+      "cpu_4t_sec": 0.4532
+    },
+    "total_cpu_4t_sec": 0.7069,
+    "max_abs_diff_pt_vs_ort": 1.2516975402832031e-05
+  },
+  "verdict": "HOLD"
+}

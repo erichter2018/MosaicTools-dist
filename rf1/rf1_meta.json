@@ -1,0 +1,97 @@
+{
+  "model_id": "rf1-r1",
+  "architecture": "RF1Net_UnwoundRib_0p75mm_GroupNorm_Adapters",
+  "created_utc": "2026-12-06T02:43:33Z",
+  "onnx_file": "rf1-r1.onnx",
+  "onnx_sha256": "e16db6ede657b4c233cf7079b42f85f422a3125c02e706612a134de8ada9d628",
+  "onnx_size_mb": 19.56,
+  "judge_file": "rf1_judge.json",
+  "judge_sha256": "60693657a5038fcdbc613a595644f043a7d134a571ceffd09fc1329b6b3c1634",
+  "judge_size_kb": 5.86,
+  "parity_ref_file": "ort_parity_ref_20.npz",
+  "parity_20strip_max_abs_diff": 1.049041748046875e-05,
+  "latency_24rib_study_ms": {
+    "cpu_ort": 619.4,
+    "mps_torch": 73.0
+  },
+  "input": {
+    "name": "strip",
+    "shape": [
+      "batch",
+      10,
+      32,
+      128
+    ],
+    "dtype": "float32",
+    "arc_step_mm": 0.75,
+    "cross_section_half_fov_mm": 12.0,
+    "window_arc_mm": 96.0,
+    "window_stride_mm": 48.0,
+    "slab_mip_offsets_mm": [
+      -3.0,
+      -1.5,
+      0.0,
+      1.5,
+      3.0
+    ],
+    "channels": [
+      "enface_cpr_bone_400_1800",
+      "enface_mip6_bone_400_1800",
+      "enface_mip6_wide_700_2500",
+      "tang_cpr_bone_400_1800",
+      "tang_mip6_bone_400_1800",
+      "tang_mip6_wide_700_2500",
+      "enface_cpr_soft_50_400",
+      "valid_fov_arc_mask",
+      "phi_norm_0_to_pi",
+      "end_proximity_norm_40mm"
+    ],
+    "frame_convention": "RibUnfolder_twist_free_Tangent_RadialOut_VerticalUp_LPS"
+  },
+  "outputs": {
+    "seg_logits": {
+      "shape": [
+        "batch",
+        3,
+        128
+      ],
+      "classes": [
+        "normal_rib",
+        "acute_fracture",
+        "chronic_callus"
+      ]
+    },
+    "strip_logits": {
+      "shape": [
+        "batch",
+        3
+      ],
+      "classes": [
+        "any_fx",
+        "acute_fx",
+        "chronic_callus"
+      ]
+    },
+    "feat_map": {
+      "shape": [
+        "batch",
+        64,
+        128
+      ],
+      "l2_normalized": true
+    }
+  },
+  "continual_learning": {
+    "zero_batchnorm_verified": true,
+    "adapter_stats": {
+      "total_params": 5116181,
+      "adapter_params": 36333,
+      "adapter_pct": 0.71,
+      "head_params": 19238
+    },
+    "anchor_replay_bank": "anchor_replay_bank/anchor_strips.npz",
+    "base_embeddings": "base_embeddings.npz",
+    "base_embeddings_parquet": "base_embeddings.parquet",
+    "daily_refit_script": "refit_rf1_judge.py"
+  }
+}

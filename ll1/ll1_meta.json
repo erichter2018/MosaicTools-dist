@@ -1,0 +1,324 @@
+{
+  "model_id": "ll1-r2",
+  "version": "ll1-r2-20261207",
+  "architecture": "LL1R2_FullRes090mm_SizeInvOHEM_S1_Top16_Native075mm3D_065mmTri2D_S1Ctx14_S2_HybridSizing",
+  "created_utc": "2026-12-07T18:54:51Z",
+  "merlin_free_provenance": {
+    "merlin_free": true,
+    "merlin_scans_used": 0,
+    "zero_patient_leakage_verified": true,
+    "v1_splits_preserved_exact": true
+  },
+  "dataset_license_audit": {
+    "policy": "Free non-commercial MosaicTools: CC-BY-4.0, CC-BY-SA-4.0, and CC-BY-NC-4.0 (MSWAL) permitted with attribution; strictly ZERO Merlin.",
+    "cohorts": {
+      "AMOS22_CT": {
+        "license": "CC-BY-4.0",
+        "scans": 262,
+        "patients": 262,
+        "tumors": 0,
+        "real_cysts": 10,
+        "vessel_gt_scans": 0
+      },
+      "CHAOS_CT": {
+        "license": "CC-BY-4.0",
+        "scans": 17,
+        "patients": 17,
+        "tumors": 0,
+        "real_cysts": 0,
+        "vessel_gt_scans": 0
+      },
+      "TCIA_CRLM": {
+        "license": "CC-BY-4.0",
+        "scans": 197,
+        "patients": 197,
+        "tumors": 522,
+        "real_cysts": 0,
+        "vessel_gt_scans": 197
+      },
+      "TCIA_HCC_TACE": {
+        "license": "CC-BY-4.0",
+        "scans": 103,
+        "patients": 103,
+        "tumors": 291,
+        "real_cysts": 0,
+        "vessel_gt_scans": 103
+      },
+      "MSD_Task03_Liver": {
+        "license": "CC-BY-SA-4.0",
+        "scans": 118,
+        "patients": 118,
+        "tumors": 865,
+        "real_cysts": 0,
+        "vessel_gt_scans": 0
+      },
+      "MSD_Task07_Pancreas": {
+        "license": "CC-BY-SA-4.0",
+        "scans": 178,
+        "patients": 178,
+        "tumors": 0,
+        "real_cysts": 0,
+        "vessel_gt_scans": 0
+      },
+      "MSD_Task08_HepaticVessel": {
+        "license": "CC-BY-SA-4.0",
+        "scans": 303,
+        "patients": 303,
+        "tumors": 541,
+        "real_cysts": 0,
+        "vessel_gt_scans": 303
+      },
+      "Pancreas_CT": {
+        "license": "CC-BY-4.0",
+        "scans": 59,
+        "patients": 59,
+        "tumors": 0,
+        "real_cysts": 0,
+        "vessel_gt_scans": 0
+      },
+      "WAW_TACE": {
+        "license": "CC-BY-4.0",
+        "scans": 221,
+        "patients": 221,
+        "tumors": 353,
+        "real_cysts": 0,
+        "vessel_gt_scans": 0
+      },
+      "MSWAL": {
+        "license": "CC-BY-NC-4.0",
+        "scans": 484,
+        "patients": 484,
+        "tumors": 356,
+        "real_cysts": 1151,
+        "vessel_gt_scans": 0
+      }
+    },
+    "splits": {
+      "train": {
+        "scans": 1272,
+        "patients": 1272,
+        "v1_scans": 1006,
+        "mswal_scans": 266,
+        "buckets": {
+          "clean_negative": 461,
+          "simple_cyst": 69,
+          "tumor": 742
+        },
+        "total_tumors": 1989,
+        "total_real_cysts": 563,
+        "scans_with_real_cysts": 102,
+        "scans_with_vessel_gt": 417
+      },
+      "val": {
+        "scans": 209,
+        "patients": 209,
+        "v1_scans": 146,
+        "mswal_scans": 63,
+        "buckets": {
+          "clean_negative": 77,
+          "simple_cyst": 16,
+          "tumor": 116
+        },
+        "total_tumors": 302,
+        "total_real_cysts": 293,
+        "scans_with_real_cysts": 24,
+        "scans_with_vessel_gt": 60
+      },
+      "cal": {
+        "scans": 135,
+        "patients": 135,
+        "v1_scans": 87,
+        "mswal_scans": 48,
+        "buckets": {
+          "clean_negative": 51,
+          "tumor": 72,
+          "simple_cyst": 12
+        },
+        "total_tumors": 187,
+        "total_real_cysts": 100,
+        "scans_with_real_cysts": 18,
+        "scans_with_vessel_gt": 36
+      },
+      "locked_test": {
+        "scans": 326,
+        "patients": 326,
+        "v1_scans": 219,
+        "mswal_scans": 107,
+        "buckets": {
+          "clean_negative": 122,
+          "simple_cyst": 27,
+          "tumor": 177
+        },
+        "total_tumors": 450,
+        "total_real_cysts": 205,
+        "scans_with_real_cysts": 40,
+        "scans_with_vessel_gt": 90
+      }
+    }
+  },
+  "r2_fixes": {
+    "fix1_stage1_recall": "0.90 mm/px full-res + 3.5x size-inverse weighting on 6-20mm nodules + OHEM hard-negative mining + thr=0.10 + multi-peak splitting + top-16 (2x B=8) candidate handoff",
+    "fix2_stage2_multicenter_and_cysts": "Native 0.75mm 3D + 0.65mm Tri-Planar + 14-D confounder-free S1 context + MSWAL real hepatic cysts/tumors + 603-scan 3D vessel-mask hard negatives",
+    "fix3_giant_mass_sizing": "Hybrid sizing: Stage 1 full-liver 0.90 mm/px component for >25mm, Stage 2 native regression for <=25mm"
+  },
+  "directml_audit": {
+    "stage1": {
+      "opset": [
+        17
+      ],
+      "size_mb": 50.71,
+      "bn_count": 0,
+      "resize5d_count": 0,
+      "reshape_count": 92,
+      "dynamic_inputs": [],
+      "input_shapes": {
+        "input": [
+          8,
+          11,
+          256,
+          256
+        ]
+      },
+      "output_shapes": {
+        "logits": [
+          8,
+          3,
+          256,
+          256
+        ]
+      },
+      "pt_vs_ort_max_abs_diff": 3.624e-05
+    },
+    "stage2": {
+      "opset": [
+        17
+      ],
+      "size_mb": 68.79,
+      "bn_count": 0,
+      "resize5d_count": 0,
+      "reshape_count": 84,
+      "dynamic_inputs": [],
+      "input_shapes": {
+        "vol3d": [
+          8,
+          8,
+          32,
+          48,
+          48
+        ],
+        "tri2d": [
+          8,
+          9,
+          64,
+          64
+        ],
+        "s1_ctx": [
+          8,
+          14
+        ]
+      },
+      "output_shapes": {
+        "class_logits": [
+          8,
+          3
+        ],
+        "diam_mm": [
+          8,
+          2
+        ],
+        "contrast_logit": [
+          8,
+          1
+        ]
+      },
+      "pt_vs_ort_max_abs_diff": 3.052e-05
+    }
+  },
+  "preprocessing_contract": {
+    "stage1_mm": 0.9,
+    "stage1_tile": 256,
+    "stage1_static_batch": 8,
+    "stage1_windows_lw": [
+      [
+        60.0,
+        150.0
+      ],
+      [
+        40.0,
+        400.0
+      ],
+      [
+        100.0,
+        250.0
+      ]
+    ],
+    "stage1_z_offsets_mm": [
+      -3.0,
+      0.0,
+      3.0
+    ],
+    "stage1_prop_thr": 0.1,
+    "stage1_peak_min": 0.12,
+    "stage1_top_k_handoff": 16,
+    "stage2_static_calls_max": 2,
+    "stage2_vol3d_mm": 0.75,
+    "stage2_vol3d_shape": [
+      8,
+      8,
+      32,
+      48,
+      48
+    ],
+    "stage2_vol3d_channels": [
+      "narrow_liver",
+      "soft_tissue",
+      "hypervasc_vessel",
+      "ct3_liver",
+      "ct3_vessel_gb",
+      "s1_p_solid",
+      "s1_p_cyst",
+      "s1_p_ves"
+    ],
+    "stage2_tri2d_mm": 0.65,
+    "stage2_tri2d_shape": [
+      8,
+      9,
+      64,
+      64
+    ],
+    "stage2_s1_ctx_shape": [
+      8,
+      14
+    ],
+    "stage2_classes": [
+      "false_positive_vessel_mimic",
+      "simple_cyst",
+      "solid_indeterminate_mass"
+    ]
+  },
+  "operating_thresholds": {
+    "solid_indeterminate_thr": 0.4782,
+    "any_lesion_thr": 0.4282,
+    "simple_cyst_max_solid_prob": 0.35,
+    "target_cal_val_fp_per_scan": 0.3
+  },
+  "hybrid_sizing": {
+    "switch_mm": 25.0,
+    "s1_key": "s1_long_mm",
+    "s1_scale": 1.0,
+    "s1_bias_mm": 0.0,
+    "cal_big_mae_mm": 35.36
+  },
+  "locked_test_headline": {
+    "s1_recall_gte_10mm": 0.927,
+    "sens_gte_10mm_at_locked": 0.764,
+    "fp_per_scan_at_locked": 0.334,
+    "sens_gte_10mm_at_035fp": 0.7669,
+    "patient_auc_solid": 0.9368,
+    "solid_vs_real_cyst_auc": 0.9761,
+    "n_real_cysts_locked_test": 153,
+    "diam_long_mae_mm": 16.4,
+    "v1_219_sens_gte_10mm_at_locked": 0.785,
+    "v1_219_fp_per_scan_at_locked": 0.429
+  }
+}

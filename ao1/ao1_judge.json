@@ -1,0 +1,281 @@
+{
+  "model_id": "ao1-r3",
+  "version": "3.0",
+  "calibration_split": "cal",
+  "calibration_n": 807,
+  "organs": [
+    "gallbladder",
+    "spleen",
+    "kidney_left",
+    "kidney_right",
+    "prostate_uterus"
+  ],
+  "classes": [
+    "PRESENT",
+    "ABSENT",
+    "NOT_COVERED"
+  ],
+  "temperature_baked_in_onnx": true,
+  "global_temperature": 1.21,
+  "per_organ_temperatures": {
+    "gallbladder": 1.43,
+    "spleen": 0.93,
+    "kidney_left": 0.94,
+    "kidney_right": 1.12,
+    "prostate_uterus": 1.39
+  },
+  "per_organ_platt": {
+    "gallbladder": {
+      "a": 0.4465,
+      "b": -0.6413
+    },
+    "spleen": {
+      "a": 1.0265,
+      "b": -0.0643
+    },
+    "kidney_left": {
+      "a": 1.0563,
+      "b": 0.0644
+    },
+    "kidney_right": {
+      "a": 0.7902,
+      "b": -1.5011
+    },
+    "prostate_uterus": {
+      "a": 0.5584,
+      "b": -0.504
+    }
+  },
+  "per_organ_thresholds": {
+    "spec95": {
+      "gallbladder": 0.744,
+      "spleen": 0.0084,
+      "kidney_left": 0.0296,
+      "kidney_right": 0.1185,
+      "prostate_uterus": 0.8331
+    },
+    "spec98": {
+      "gallbladder": 0.8014,
+      "spleen": 0.0487,
+      "kidney_left": 0.1095,
+      "kidney_right": 0.757,
+      "prostate_uterus": 0.9119
+    },
+    "recommended_clinical": {
+      "gallbladder": 0.8014,
+      "spleen": 0.0487,
+      "kidney_left": 0.1095,
+      "kidney_right": 0.757,
+      "prostate_uterus": 0.9119
+    }
+  },
+  "global_thresholds": {
+    "cal_95spec": 0.4885,
+    "cal_98spec": 0.7638,
+    "cal_99spec": 0.8451,
+    "recommended_clinical": 0.7638
+  },
+  "cal_achieved_spec95": {
+    "n": 807,
+    "threshold_mode": "per_organ",
+    "auc": 0.9323,
+    "ap": 0.6956,
+    "macro_organ_auc": 0.9192,
+    "macro_organ_s95_oracle": 0.7117,
+    "macro_organ_s98_oracle": 0.6323,
+    "sens_at_95spec_oracle": 0.6782,
+    "thr_at_95spec_oracle": 0.4903,
+    "sens_at_98spec_oracle": 0.4483,
+    "thr_at_98spec_oracle": 0.7682,
+    "absent_recall": 0.4943,
+    "absent_ppv": 0.5513,
+    "overall_spec": 0.9514,
+    "present_spec": 0.944,
+    "not_covered_spec": 1.0,
+    "all_gb_mimic_fp": 6,
+    "all_gb_mimic_total": 30,
+    "all_gb_mimic_spec": 0.8,
+    "cv_gb_mimic_fp": 5,
+    "cv_gb_mimic_total": 22,
+    "cv_gb_mimic_spec": 0.7727,
+    "tiny_gb_mimic_fp": 1,
+    "tiny_gb_mimic_total": 8,
+    "gb_mimic_spec_at_gb95_oracle": 0.8,
+    "tp": 43,
+    "fn": 44,
+    "fp_pres": 35,
+    "fp_nocov": 0,
+    "per_organ": {
+      "gallbladder": {
+        "auc": 0.7564,
+        "n_absent": 41,
+        "absent_recall": 0.2195,
+        "n_present": 142,
+        "present_fp": 9,
+        "present_spec": 0.9366,
+        "n_nocov": 19,
+        "nocov_fp": 0,
+        "overall_spec": 0.9441,
+        "sens_at_95spec_oracle": 0.2195,
+        "sens_at_98spec_oracle": 0.0976
+      },
+      "spleen": {
+        "auc": 0.9945,
+        "n_absent": 8,
+        "absent_recall": 1.0,
+        "n_present": 135,
+        "present_fp": 8,
+        "present_spec": 0.9407,
+        "n_nocov": 25,
+        "nocov_fp": 0,
+        "overall_spec": 0.95,
+        "sens_at_95spec_oracle": 1.0,
+        "sens_at_98spec_oracle": 0.875
+      },
+      "kidney_left": {
+        "auc": 0.9561,
+        "n_absent": 9,
+        "absent_recall": 0.8889,
+        "n_present": 131,
+        "present_fp": 7,
+        "present_spec": 0.9466,
+        "n_nocov": 21,
+        "nocov_fp": 0,
+        "overall_spec": 0.9539,
+        "sens_at_95spec_oracle": 0.8889,
+        "sens_at_98spec_oracle": 0.8889
+      },
+      "kidney_right": {
+        "auc": 0.9993,
+        "n_absent": 9,
+        "absent_recall": 1.0,
+        "n_present": 134,
+        "present_fp": 7,
+        "present_spec": 0.9478,
+        "n_nocov": 23,
+        "nocov_fp": 0,
+        "overall_spec": 0.9554,
+        "sens_at_95spec_oracle": 1.0,
+        "sens_at_98spec_oracle": 1.0
+      },
+      "prostate_uterus": {
+        "auc": 0.8894,
+        "n_absent": 20,
+        "absent_recall": 0.45,
+        "n_present": 83,
+        "present_fp": 4,
+        "present_spec": 0.9518,
+        "n_nocov": 7,
+        "nocov_fp": 0,
+        "overall_spec": 0.9556,
+        "sens_at_95spec_oracle": 0.45,
+        "sens_at_98spec_oracle": 0.3
+      }
+    }
+  },
+  "cal_achieved_spec98": {
+    "n": 807,
+    "threshold_mode": "per_organ",
+    "auc": 0.9323,
+    "ap": 0.6956,
+    "macro_organ_auc": 0.9192,
+    "macro_organ_s95_oracle": 0.7117,
+    "macro_organ_s98_oracle": 0.6323,
+    "sens_at_95spec_oracle": 0.6782,
+    "thr_at_95spec_oracle": 0.4903,
+    "sens_at_98spec_oracle": 0.4483,
+    "thr_at_98spec_oracle": 0.7682,
+    "absent_recall": 0.3908,
+    "absent_ppv": 0.6939,
+    "overall_spec": 0.9792,
+    "present_spec": 0.976,
+    "not_covered_spec": 1.0,
+    "all_gb_mimic_fp": 2,
+    "all_gb_mimic_total": 30,
+    "all_gb_mimic_spec": 0.9333,
+    "cv_gb_mimic_fp": 2,
+    "cv_gb_mimic_total": 22,
+    "cv_gb_mimic_spec": 0.9091,
+    "tiny_gb_mimic_fp": 0,
+    "tiny_gb_mimic_total": 8,
+    "gb_mimic_spec_at_gb95_oracle": 0.8,
+    "tp": 34,
+    "fn": 53,
+    "fp_pres": 15,
+    "fp_nocov": 0,
+    "per_organ": {
+      "gallbladder": {
+        "auc": 0.7564,
+        "n_absent": 41,
+        "absent_recall": 0.0976,
+        "n_present": 142,
+        "present_fp": 3,
+        "present_spec": 0.9789,
+        "n_nocov": 19,
+        "nocov_fp": 0,
+        "overall_spec": 0.9814,
+        "sens_at_95spec_oracle": 0.2195,
+        "sens_at_98spec_oracle": 0.0976
+      },
+      "spleen": {
+        "auc": 0.9945,
+        "n_absent": 8,
+        "absent_recall": 0.875,
+        "n_present": 135,
+        "present_fp": 3,
+        "present_spec": 0.9778,
+        "n_nocov": 25,
+        "nocov_fp": 0,
+        "overall_spec": 0.9812,
+        "sens_at_95spec_oracle": 1.0,
+        "sens_at_98spec_oracle": 0.875
+      },
+      "kidney_left": {
+        "auc": 0.9561,
+        "n_absent": 9,
+        "absent_recall": 0.8889,
+        "n_present": 131,
+        "present_fp": 4,
+        "present_spec": 0.9695,
+        "n_nocov": 21,
+        "nocov_fp": 0,
+        "overall_spec": 0.9737,
+        "sens_at_95spec_oracle": 0.8889,
+        "sens_at_98spec_oracle": 0.8889
+      },
+      "kidney_right": {
+        "auc": 0.9993,
+        "n_absent": 9,
+        "absent_recall": 1.0,
+        "n_present": 134,
+        "present_fp": 4,
+        "present_spec": 0.9701,
+        "n_nocov": 23,
+        "nocov_fp": 0,
+        "overall_spec": 0.9745,
+        "sens_at_95spec_oracle": 1.0,
+        "sens_at_98spec_oracle": 1.0
+      },
+      "prostate_uterus": {
+        "auc": 0.8894,
+        "n_absent": 20,
+        "absent_recall": 0.3,
+        "n_present": 83,
+        "present_fp": 1,
+        "present_spec": 0.988,
+        "n_nocov": 7,
+        "nocov_fp": 0,
+        "overall_spec": 0.9889,
+        "sens_at_95spec_oracle": 0.45,
+        "sens_at_98spec_oracle": 0.3
+      }
+    }
+  },
+  "non_merlin_clean": true,
+  "licenses": {
+    "TotalSegV3": "CC-BY-4.0",
+    "AMOS22": "CC-BY-4.0",
+    "BodyMaps/CancerVerse": "CC-BY-NC-ND-4.0"
+  },
+  "note_license_nd": "Includes BodyMaps/CancerVerse (CC-BY-NC-ND-4.0) multi-center CT cohorts in addition to TotalSegV3 (CC-BY-4.0) and AMOS22 (CC-BY-4.0). CancerVerse carries a NonCommercial-NoDerivatives (CC-BY-NC-ND-4.0) license; non-commercial research / internal clinical evaluation use only unless separate commercial/derivative rights are obtained. Zero Merlin data used (non_merlin_clean=true)."
+}

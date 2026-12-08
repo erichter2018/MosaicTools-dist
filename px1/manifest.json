@@ -1,0 +1,21 @@
+{
+  "model_id": "px1",
+  "context_version": "px1-tile-r2.1",
+  "context_file": "px1_tile.onnx",
+  "context_bytes": 35714822,
+  "context_sha256": "6ec537dc3c2973924d8bd2d4d19ee268c212a082d8790f84b45c4e339b0ceefa",
+  "backbone_version": "px1-r2.1",
+  "backbone_file": "px1.onnx",
+  "backbone_bytes": 62033050,
+  "backbone_sha256": "e41ee5bf3c3379acbb7dd142c798e1910e50ef8db81ac872ca66a216c116ba56",
+  "judge_version": "px1-r2-judge-2026-12-07",
+  "judge_file": "px1_judge.json",
+  "judge_bytes": 16234,
+  "judge_sha256": "16fed47012d99d09d707c5286edc275cba6ac0b3410bb4957c0799eeed0d484a",
+  "prototypes_file": "px1_prototypes.json",
+  "prototypes_bytes": 7931,
+  "prototypes_sha256": "9b16c318ac32cc520925f99401b8295b496d14e6f9087de62d3f8318f2462870",
+  "min_app_version": "6.6.0",
+  "schema_version": 1,
+  "compatible_backbone_version": "px1-r2.1"
+}

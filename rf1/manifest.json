@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "model_id": "rf1",
+  "backbone_version": "rf1-r1",
+  "backbone_file": "rf1-r1.onnx",
+  "backbone_sha256": "e16db6ede657b4c233cf7079b42f85f422a3125c02e706612a134de8ada9d628",
+  "backbone_bytes": 20512498,
+  "judge_version": "2026-12-05.2",
+  "judge_file": "judges/rf1_judge_2026-12-05.2.json",
+  "judge_sha256": "a24be39e740ec18247274561d6d3d9efa8d42e2c1c0b7509528008297dc32601",
+  "judge_bytes": 6030,
+  "compatible_backbone_version": "rf1-r1"
+}

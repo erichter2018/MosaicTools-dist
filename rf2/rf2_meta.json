@@ -1,0 +1,392 @@
+{
+  "model_id": "rf2-v4",
+  "version": "rf2-v4-clean",
+  "architecture": "RF2V4Clean_MerlinFreeStage1_CenterContrast3DSEResNet_ConvNeXtFemto_XSecDiff2D",
+  "created_utc": "2026-12-07T13:20:48Z",
+  "merlin_free_provenance": {
+    "merlin_free": true,
+    "stage1_retrained_merlin_free": true,
+    "stage2_trained_merlin_free": true,
+    "judge_val_cal_merlin_free": true,
+    "merlin_train_scans": 0,
+    "merlin_val_scans": 0,
+    "merlin_cal_scans": 0,
+    "merlin_train_cands": 0,
+    "merlin_val_cands": 0,
+    "merlin_cal_cands": 0,
+    "included_scans_by_split_source": {
+      "cal:ctrate_clean_neg": 19,
+      "cal:ctrate_rf2_soft_pos": 22,
+      "cal:ribfrac_train": 35,
+      "train:ctrate_clean_neg": 120,
+      "train:ctrate_rf2_soft_pos": 201,
+      "train:ribfrac_train": 350,
+      "train:totalsegv3_cartilage": 180,
+      "val:ctrate_clean_neg": 19,
+      "val:ctrate_rf2_soft_pos": 22,
+      "val:ribfrac_train": 35
+    },
+    "excluded_merlin_scans_by_split_source": {
+      "cal:merlin_clean_neg": 27,
+      "cal:merlin_rf2_pos": 20,
+      "train:merlin_clean_neg": 187,
+      "train:merlin_rf2_pos": 144,
+      "val:merlin_clean_neg": 26,
+      "val:merlin_rf2_pos": 20
+    },
+    "stage2_cands_by_split_source": {
+      "train": {
+        "ctrate_clean_neg": 5721,
+        "ctrate_rf2_soft_pos": 5006,
+        "ribfrac_train": 28899,
+        "totalsegv3_cartilage": 3596
+      },
+      "val": {
+        "ctrate_clean_neg": 684,
+        "ctrate_rf2_soft_pos": 641,
+        "ribfrac_train": 2520
+      },
+      "cal": {
+        "ctrate_clean_neg": 1368,
+        "ctrate_rf2_soft_pos": 1488,
+        "ribfrac_train": 2518
+      }
+    }
+  },
+  "dataset_license_audit": {
+    "merlin_free": true,
+    "merlin_data_used": false,
+    "commercial_clean": false,
+    "training_datasets": [
+      {
+        "name": "RibFrac (MICCAI 2020, Zenodo 3893508/3893498/3893496)",
+        "license": "CC BY-NC 4.0 (Free Non-Commercial Redistributable with Attribution)",
+        "role": "Primary voxel-level acute rib fracture training (thin + 3mm/5mm soft) & val/cal"
+      },
+      {
+        "name": "CT-RATE (ibrahimhamamci/CT-RATE)",
+        "license": "CC BY-NC-SA 4.0 (Free Non-Commercial ShareAlike with Attribution)",
+        "role": "Real-world soft-kernel positives (MIL) & clean chest negatives"
+      },
+      {
+        "name": "TotalSegmentator v2/v3 (ribs/costal_cartilages)",
+        "license": "CC BY 4.0 (Permissive with Attribution)",
+        "role": "Anterior costal cartilage mimic auxiliary supervision"
+      }
+    ],
+    "excluded_datasets": [
+      {
+        "name": "Merlin (Stanford AIMI / Redivis)",
+        "license": "Stanford AIMI Research Use Agreement",
+        "usage": "STRICTLY EXCLUDED (0 scans in Stage 1, Stage 2, val, cal, parity). Used ONLY as untouched external test benchmark."
+      }
+    ],
+    "status_summary": "100% MERLIN-FREE (RibFrac CC BY-NC 4.0 + CT-RATE CC BY-NC-SA 4.0 + TotalSegmentator CC BY 4.0). Free non-commercial redistributable with attribution; ZERO Stanford Merlin RUA contamination."
+  },
+  "stage1": {
+    "onnx_file": "rf2_strip.onnx",
+    "onnx_size_mb": 19.56,
+    "onnx_sha256": "6c271f10736a0e46b165a1b78d5d12413f9708631bcdc52cd7fe069d15ddede3",
+    "static_input_shape": [
+      16,
+      8,
+      32,
+      128
+    ],
+    "max_abs_diff": 4.291534423828125e-06,
+    "cpu_4t_80win_ms": 956.0,
+    "adapter_stats": {
+      "total_params": 5115221,
+      "adapter_params": 36333,
+      "adapter_pct": 0.71
+    },
+    "parity_ref_file": "rf2_strip_parity_ref.npz",
+    "input_name": "strip",
+    "dtype": "float32",
+    "sampling_mode": "SampleHuRibAligned(fractureGuard=True, dz<=0.95->trilinear, dz>=2.0->smoothstep+maxShift=min(9.5,2*dz), guard=max(u0,u1)+40HU)",
+    "arc_step_mm": 0.75,
+    "cross_section_half_fov_mm": 12.0,
+    "window_arc_mm": 96.0,
+    "window_stride_mm": 48.0,
+    "slab_mip_offsets_mm": [
+      -3.0,
+      -1.5,
+      0.0,
+      1.5,
+      3.0
+    ],
+    "fov_z_margin_formula": "clamp(2.2 * slice_thickness_mm, 9.0, 14.0)",
+    "fov_xy_margin_mm": 8.0,
+    "channels": [
+      {
+        "idx": 0,
+        "plane": "en_face (U=VerticalUp, W=RadialOut)",
+        "mode": "MIP-6mm",
+        "window": "Bone (W=2000, L=500)"
+      },
+      {
+        "idx": 1,
+        "plane": "en_face (U=VerticalUp, W=RadialOut)",
+        "mode": "CPR (dw=0)",
+        "window": "Wide Cortex (W=2500, L=700)"
+      },
+      {
+        "idx": 2,
+        "plane": "en_face (U=VerticalUp, W=RadialOut)",
+        "mode": "CPR (dw=0)",
+        "window": "Soft (W=400, L=40)"
+      },
+      {
+        "idx": 3,
+        "plane": "tangential (U=RadialOut, W=-VerticalUp)",
+        "mode": "MIP-6mm",
+        "window": "Bone (W=2000, L=500)"
+      },
+      {
+        "idx": 4,
+        "plane": "tangential (U=RadialOut, W=-VerticalUp)",
+        "mode": "CPR (dw=0)",
+        "window": "Wide Cortex (W=2500, L=700)"
+      },
+      {
+        "idx": 5,
+        "plane": "tangential (U=RadialOut, W=-VerticalUp)",
+        "mode": "CPR (dw=0)",
+        "window": "Soft (W=400, L=40)"
+      },
+      {
+        "idx": 6,
+        "plane": "oblique_45deg (U=(Up+Rad)/sqrt2, W=(Rad-Up)/sqrt2)",
+        "mode": "MIP-6mm",
+        "window": "Bone (W=2000, L=500)"
+      },
+      {
+        "idx": 7,
+        "plane": "mask",
+        "mode": "binary",
+        "window": "valid_fov_arc_mask (dist_sup>=z_m & dist_inf>=z_m & dist_xy>=8.0)"
+      }
+    ],
+    "trigger_fusion": {
+      "neural_p_any_thr": 0.08,
+      "cortical_heuristic_fallback_thr": 0.25,
+      "heuristic_score_formula": "0.081 + 0.015 * trig_heur (strictly below real neural detections >= 0.10)",
+      "max_candidates_per_scan": 36,
+      "no_blind_cutoffs": true
+    },
+    "outputs": {
+      "seg_logits": [
+        16,
+        3,
+        128
+      ],
+      "strip_logits": [
+        16,
+        3
+      ],
+      "feat_map": [
+        16,
+        64,
+        128
+      ]
+    },
+    "directml_audit": {
+      "opset": 17,
+      "n_nodes": 554,
+      "batchnorm_count": 0,
+      "resize_5d_count": 0,
+      "bk_reshape_count": 0,
+      "reshape_nodes": 74,
+      "resize_nodes": 3
+    },
+    "trained_merlin_free": true
+  },
+  "stage2": {
+    "onnx_file": "rf2-v4.onnx",
+    "onnx_size_mb": 36.51,
+    "onnx_sha256": "5b340009112b27afdc20ff2e69f83fc714af82b8a8fb707d3491146b8b60e0bb",
+    "static_batch": 12,
+    "max_abs_diff": 2.86102294921875e-06,
+    "cpu_4t_60pass_ms": 1592.5,
+    "adapter_stats": {
+      "total_params": 9521942,
+      "adapter_params": 46011,
+      "adapter_pct": 0.483
+    },
+    "parity_ref_file": "rf2_stage2_parity_ref.npz",
+    "dtype": "float32",
+    "inputs": {
+      "cube_3d": {
+        "shape": [
+          12,
+          5,
+          32,
+          48,
+          48
+        ],
+        "spacing_mm": 0.75,
+        "axes": "D=32 RadialOut (+/-11.625mm), H=48 VerticalUp (+/-17.625mm, top=+Up), W=48 Tangent (+/-17.625mm)",
+        "sampling_mode": "RAW unmodified SampleHuTrilinear LPS HU (NEVER SampleHuRibAligned!)",
+        "channels": [
+          "0: Bone (W=2000, L=500)",
+          "1: Sharp-Cortex (W=1200, L=350)",
+          "2: Soft (W=400, L=40)",
+          "3: rib_centerline_mask exp(-d^2 / (2 * 2.5^2)) within +/-28mm arc",
+          "4: adjacent_rib_mask exp(-d^2 / (2 * 3.0^2)) over all other unfolded ribs within 36mm"
+        ]
+      },
+      "strip_ef": {
+        "shape": [
+          12,
+          3,
+          96,
+          128
+        ],
+        "extent": "+/-18.0mm VerticalUp (96 rows @ 0.375mm) x +/-48.0mm arc (128 cols @ 0.75mm)",
+        "sampling_mode": "SampleHuRibAligned(fractureGuard=True)",
+        "channels": [
+          "0: MIP-6mm Bone (W=2000, L=500)",
+          "1: CPR Wide Cortex (W=2500, L=700)",
+          "2: CPR Soft (W=400, L=40)"
+        ]
+      },
+      "strip_tg": {
+        "shape": [
+          12,
+          3,
+          96,
+          128
+        ],
+        "extent": "+/-18.0mm RadialOut (96 rows @ 0.375mm) x +/-48.0mm arc (128 cols @ 0.75mm)",
+        "sampling_mode": "SampleHuRibAligned(fractureGuard=True)",
+        "channels": [
+          "0: MIP-6mm Bone (W=2000, L=500)",
+          "1: CPR Wide Cortex (W=2500, L=700)",
+          "2: CPR Soft (W=400, L=40)"
+        ]
+      },
+      "xsec_2d": {
+        "shape": [
+          12,
+          3,
+          64,
+          64
+        ],
+        "extent": "+/-16.0mm VerticalUp x +/-16.0mm RadialOut (64x64 @ 0.50mm) at s-2, s, s+2 mm",
+        "sampling_mode": "RAW unmodified SampleHuTrilinear LPS HU",
+        "channels": [
+          "0: s-2mm Bone (W=2000, L=500)",
+          "1: s Bone (W=2000, L=500)",
+          "2: s+2mm Bone (W=2000, L=500)"
+        ]
+      }
+    },
+    "selective_4x_tta": {
+      "top_k": 8,
+      "prob_thr": 0.08,
+      "views": [
+        "0: identity",
+        "1: flip Tangent (cube W, ef W, tg W, xsec reverse [s+2,s,s-2])",
+        "2: flip VerticalUp (cube H, ef H, xsec H)",
+        "3: flip Tangent+VerticalUp"
+      ],
+      "static_batches": "max 3xB=12 base + max 2xB=12 TTA = 5 static batches"
+    },
+    "outputs": {
+      "acute_logit": [
+        12,
+        1
+      ],
+      "chronic_logit": [
+        12,
+        1
+      ],
+      "cartilage_mimic_aux": [
+        12,
+        1
+      ],
+      "candidate_embedding": [
+        12,
+        64
+      ]
+    },
+    "directml_audit": {
+      "opset": 17,
+      "n_nodes": 1024,
+      "batchnorm_count": 0,
+      "resize_5d_count": 0,
+      "bk_reshape_count": 0,
+      "reshape_nodes": 56,
+      "resize_nodes": 0
+    },
+    "trained_merlin_free": true
+  },
+  "judge": {
+    "judge_file": "rf2_judge.json",
+    "judge_sha256": "3764c43034b2fd2d341ac3c55b1498f6e1214019266d91ad6bcf35cc20caa731",
+    "judge_size_kb": 5.34,
+    "judge_mode": "neural3_prob_decoupled",
+    "schema": "rf2_v3_confounder_free_decoupled",
+    "feature_dim": 77,
+    "feature_order": "candidate_embedding[0..63] || physics_names[0..12]",
+    "operating_threshold": 0.75,
+    "acute_threshold": 0.75,
+    "chronic_threshold": 0.911,
+    "max_contrast_hu_gate": 4000.0,
+    "physics_names": [
+      "displacement_mm",
+      "angulation_deg",
+      "filled_area_ratio",
+      "dense_area_ratio",
+      "core_hu_delta",
+      "cortex_drop",
+      "max_box_hu",
+      "flank_min_peak_hu",
+      "cand_span_mm",
+      "stage1_prob",
+      "stage2_acute_tta",
+      "stage2_chronic_tta",
+      "cartilage_mimic_aux"
+    ],
+    "neural_logit_transform": null,
+    "acuity_formula": {
+      "p_chronic_neural": "stage2_chronic_tta / max(stage2_acute_tta + stage2_chronic_tta, 1e-4)",
+      "p_chronic_combined": "p_chronic_neural (pure neural; chronic_vs_acute_weights=0)",
+      "chronic_threshold": 0.5
+    },
+    "excluded_confounders": [
+      "arc_angle_phi",
+      "dist_to_anterior_end_mm",
+      "dist_to_inferior_fov_mm",
+      "dist_to_spine_mm",
+      "dist_to_superior_fov_mm",
+      "rib_number",
+      "slice_thickness_mm"
+    ],
+    "cal_tuning": {
+      "cal_n": 3923,
+      "cal_pos_n": 596,
+      "cal_neg_n": 3327,
+      "cal_auc": 0.9595,
+      "cal_ap": 0.8896,
+      "acute_threshold": 0.75,
+      "chronic_threshold": 0.911,
+      "cal_rf_thin_rec": 0.7183,
+      "cal_rf_3mm_rec": 0.6395,
+      "cal_rf_fp_per_scan": 0.257,
+      "cal_ctrate_chronic_rec": 0.5333,
+      "cal_ctrate_nonchronic_rec": 0.5769,
+      "cal_clean_chest_spec_native": 0.8947,
+      "cal_clean_chest_spec_all": 0.9211,
+      "cal_neg_fp_acute": 18,
+      "cal_neg_fp_chronic": 2,
+      "cal_neg_cand_spec": 0.994
+    }
+  },
+  "training_epochs": {
+    "stage1_merlin_free": 50,
+    "stage2_v4_clean": 13
+  },
+  "total_onnx_mb": 56.07,
+  "est_4thread_cpu_total_s": 2.55
+}

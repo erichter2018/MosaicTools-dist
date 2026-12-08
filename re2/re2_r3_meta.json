@@ -1,0 +1,52 @@
+{
+  "model_id": "re2-r3",
+  "architecture": "RE2R2_FullRes085mm_GNConvNeXt_HRFPN_S1 + RE2R3_DualFOV_72mm3D_41mmFineTP_96mmMacroTP_S1Ctx_S2 + MonotonicLogitJudge",
+  "created_utc": "2026-12-07T19:27:22Z",
+  "commercial_clean_verified": true,
+  "training_sources": {
+    "TotalSegV3": 1109,
+    "AMOS22": 597,
+    "KiTS23": 977,
+    "CT_ORG": 277
+  },
+  "splits": {
+    "train": 2043,
+    "val": 310,
+    "test": 306,
+    "cal": 301
+  },
+  "mswal_count": 0,
+  "merlin_count": 0,
+  "s1_sha256": "b43f446869201cc370ba3a36b50818628e704f79ddfc1fb56d729e9c3f0ae390",
+  "s2_sha256": "0c29e37b12d6af24c841acca57c1428160e5e15b3c3c3cdae387f4da1a28efbc",
+  "judge_sha256": "cfd7633248c782aed4a60b4ba81f9563985d92cfb8a7e384f65a8f4fae77e031",
+  "parity_ref_sha256": "ed6490ceea7e825180dd6877419cd165fdd2c68dccd1afb35b4c78cb01be9e05",
+  "s1_mb": 3.77,
+  "s2_mb": 7.41,
+  "s1_parity_max_diff": 5.3406e-05,
+  "s2_parity_max_diff": 2.6703e-05,
+  "cpu_4t_s1_64sl_s": 2.381,
+  "cpu_4t_s2_16c_s": 0.232,
+  "cpu_4t_total_s": 2.613,
+  "s2_best_epoch": 2,
+  "s2_best_val": {
+    "auc_cyst": 0.927,
+    "auc_mass": 0.9685,
+    "auc_stone": 0.9984,
+    "auc_vasc": 0.9683,
+    "auc_excr": 0.9368,
+    "auc_con_stone": 0.9988,
+    "auc_nc_mass": 0.9627,
+    "auc_mass_vs_cyst": 0.9551,
+    "score": 0.9631
+  },
+  "directml_audit": {
+    "bn_ops": 0,
+    "resize_5d_ops": 0,
+    "bk_reshape_ops": 0,
+    "opset": 17,
+    "precision": "FP32",
+    "s1_batch": 8,
+    "s2_batch": 16
+  }
+}

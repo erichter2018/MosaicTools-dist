@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "model_id": "fa2",
+  "backbone_version": "fa2-r1",
+  "backbone_file": "fa2.onnx",
+  "backbone_sha256": "b355b914609620f4e881c963878864e805fcb193fc4f643dce738e33c4a49ae5",
+  "backbone_bytes": 29858833,
+  "judge_version": "fa2-r1",
+  "judge_file": "fa2_judge.json",
+  "judge_sha256": "0bd7296a55b0bbb9b5e38a1db1ed19aebbc66900245505c24228f0c449101b06",
+  "judge_bytes": 5461,
+  "compatible_backbone_version": "fa2-r1"
+}

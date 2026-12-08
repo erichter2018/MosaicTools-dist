@@ -1,0 +1,185 @@
+{
+  "version": "ll1_r2_judge_v2",
+  "confounder_free_verified": true,
+  "excluded_confounders": [
+    "slice_thickness_mm"
+  ],
+  "feature_names": [
+    "logit_s2_any",
+    "logit_s2_solid",
+    "logit_s2_svc",
+    "s2_p_solid",
+    "s2_p_cyst",
+    "s2_p_fp",
+    "hybrid_long_mm_norm",
+    "s1_max_solid",
+    "s1_max_cyst",
+    "s1_mean_solid",
+    "s1_mean_ves",
+    "hu_med_norm",
+    "hu_iqr_norm",
+    "delta_hu_norm",
+    "vessel_overlap_frac",
+    "liver_inside_frac",
+    "dome_near"
+  ],
+  "s1_ctx_feature_names": [
+    "s1_max_solid",
+    "s1_max_cyst",
+    "s1_mean_solid",
+    "s1_mean_cyst",
+    "s1_mean_ves",
+    "s1_eq_diam_norm",
+    "s1_long_norm",
+    "s1_short_norm",
+    "hu_med_norm",
+    "hu_iqr_norm",
+    "delta_hu_norm",
+    "liver_inside_frac",
+    "vessel_overlap_frac",
+    "dome_near"
+  ],
+  "fit_split": "cal",
+  "svc_fit_split": "cal_only (n_real_cyst=74)",
+  "solid_head": {
+    "weights": [
+      0.044755,
+      1.093116,
+      -0.436889,
+      -0.814008,
+      0.398734,
+      0.422678,
+      0.279287,
+      0.195023,
+      0.281445,
+      1.850855,
+      -0.177892,
+      1.598331,
+      -0.051502,
+      -0.010362,
+      0.238138,
+      0.104409,
+      0.210916
+    ],
+    "bias": -2.640041
+  },
+  "any_lesion_head": {
+    "weights": [
+      0.439886,
+      0.591333,
+      -0.539528,
+      -0.280819,
+      0.038461,
+      0.227789,
+      0.270773,
+      0.91549,
+      1.278691,
+      1.244446,
+      -0.026949,
+      1.498342,
+      -0.043561,
+      -0.402085,
+      -0.224716,
+      -0.061743,
+      0.055695
+    ],
+    "bias": -2.290483
+  },
+  "solid_vs_cyst_head": {
+    "weights": [
+      0.475358,
+      -0.544742,
+      1.010684,
+      -0.32943,
+      0.34278,
+      -0.012333,
+      0.768559,
+      -0.519338,
+      -0.916669,
+      -0.218626,
+      0.031397,
+      0.906104,
+      -0.589674,
+      0.461611,
+      0.041423,
+      0.220264,
+      0.392175
+    ],
+    "bias": -1.619808
+  },
+  "hybrid_sizing": {
+    "switch_mm": 25.0,
+    "s1_key": "s1_long_mm",
+    "s1_scale": 1.0,
+    "s1_bias_mm": 0.0,
+    "cal_big_mae_mm": 35.36
+  },
+  "operating_thresholds": {
+    "solid_indeterminate_thr": 0.4782,
+    "any_lesion_thr": 0.4282,
+    "simple_cyst_max_solid_prob": 0.35,
+    "target_cal_val_fp_per_scan": 0.3
+  },
+  "preprocessing_contract": {
+    "stage1_mm": 0.9,
+    "stage1_tile": 256,
+    "stage1_static_batch": 8,
+    "stage1_windows_lw": [
+      [
+        60.0,
+        150.0
+      ],
+      [
+        40.0,
+        400.0
+      ],
+      [
+        100.0,
+        250.0
+      ]
+    ],
+    "stage1_z_offsets_mm": [
+      -3.0,
+      0.0,
+      3.0
+    ],
+    "stage1_prop_thr": 0.1,
+    "stage1_peak_min": 0.12,
+    "stage1_top_k_handoff": 16,
+    "stage2_static_calls_max": 2,
+    "stage2_vol3d_mm": 0.75,
+    "stage2_vol3d_shape": [
+      8,
+      8,
+      32,
+      48,
+      48
+    ],
+    "stage2_vol3d_channels": [
+      "narrow_liver",
+      "soft_tissue",
+      "hypervasc_vessel",
+      "ct3_liver",
+      "ct3_vessel_gb",
+      "s1_p_solid",
+      "s1_p_cyst",
+      "s1_p_ves"
+    ],
+    "stage2_tri2d_mm": 0.65,
+    "stage2_tri2d_shape": [
+      8,
+      9,
+      64,
+      64
+    ],
+    "stage2_s1_ctx_shape": [
+      8,
+      14
+    ],
+    "stage2_classes": [
+      "false_positive_vessel_mimic",
+      "simple_cyst",
+      "solid_indeterminate_mass"
+    ]
+  }
+}

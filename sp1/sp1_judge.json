@@ -1,0 +1,57 @@
+{
+  "schema": "sp1_clinical_judge_v1",
+  "allowed_features": [
+    "max_p_fx",
+    "top2_p_fx",
+    "min_ha_hp_ratio",
+    "min_hm_hp_ratio",
+    "trabecular_hu_corrected",
+    "p_acute_vs_chronic",
+    "fx_count_ge_05",
+    "p_hardware_cement"
+  ],
+  "forbidden_confounders_verified_absent": [
+    "is_merlin",
+    "level_z_pos",
+    "raw_aorta_hu",
+    "scan_fov_mm",
+    "slice_thickness_mm",
+    "vendor_id"
+  ],
+  "scaler_mean": [
+    0.445312,
+    0.254911,
+    0.893195,
+    0.881189,
+    143.036471,
+    0.502684,
+    0.767059,
+    0.118396
+  ],
+  "scaler_scale": [
+    0.366554,
+    0.283763,
+    0.068239,
+    0.058039,
+    47.433299,
+    0.111382,
+    1.356413,
+    0.046517
+  ],
+  "weights": [
+    0.4492,
+    0.402126,
+    0.558288,
+    -1.612032,
+    -0.122699,
+    -0.422058,
+    0.058889,
+    0.652867
+  ],
+  "intercept": -0.906655,
+  "platt_a": 1.060919,
+  "platt_b": 0.028619,
+  "operating_threshold": 0.651,
+  "val_auc": 0.9441,
+  "val_raw_max_p_auc": 0.9331
+}

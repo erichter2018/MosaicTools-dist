@@ -1,0 +1,225 @@
+{
+  "model_id": "SP1",
+  "version": "1.0.0",
+  "created_utc": "2026-12-07T06:14:28Z",
+  "stage1": {
+    "onnx": "sp1_stage1.onnx",
+    "input": {
+      "name": "vol",
+      "shape": [
+        1,
+        4,
+        96,
+        128,
+        128
+      ],
+      "spacing_mm": [
+        3.0,
+        1.25,
+        1.25
+      ],
+      "channels": [
+        "Bone_W1800_L400",
+        "Marrow_W400_L50",
+        "Wide_W3000_L800",
+        "CT2_VertSacrum_Prior"
+      ]
+    },
+    "outputs": [
+      "center_hm",
+      "body_seg",
+      "level_logits",
+      "offset_norm",
+      "geom_pred"
+    ],
+    "offset_scale_mm": 12.0,
+    "geom_scale": 1.4,
+    "viterbi_levels": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "S1"
+    ],
+    "viterbi_gap_mu_mm": [
+      18.5,
+      19.5,
+      20.5,
+      21.5,
+      22.0,
+      22.5,
+      23.0,
+      23.5,
+      24.5,
+      26.0,
+      28.0,
+      30.5,
+      32.5,
+      33.5,
+      34.0,
+      33.5,
+      32.0
+    ],
+    "viterbi_gap_sd_mm": [
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.5,
+      3.8,
+      4.0,
+      4.2,
+      4.5,
+      4.8,
+      5.0,
+      5.0,
+      5.2,
+      5.5,
+      6.0
+    ],
+    "l1_min_posterior_margin": 0.2
+  },
+  "stage2": {
+    "onnx": "sp1_stage2.onnx",
+    "static_batch_size": 8,
+    "inputs": {
+      "cube_3d": {
+        "shape": [
+          8,
+          4,
+          40,
+          48,
+          48
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "channels": [
+          "Bone_W2000_L500",
+          "Sharp_W1200_L350",
+          "Soft_W400_L40",
+          "CenterGaussianPrior"
+        ]
+      },
+      "sag": {
+        "shape": [
+          8,
+          3,
+          128,
+          128
+        ],
+        "fov_mm": [
+          72.0,
+          80.0
+        ],
+        "channels": [
+          "MidBone3mm",
+          "MipSharp7mm",
+          "MidSoft5mm"
+        ]
+      },
+      "cor": {
+        "shape": [
+          8,
+          3,
+          128,
+          128
+        ],
+        "fov_mm": [
+          72.0,
+          80.0
+        ],
+        "channels": [
+          "MidBone3mm",
+          "MipSharp7mm",
+          "MidSoft5mm"
+        ]
+      },
+      "ax": {
+        "shape": [
+          8,
+          3,
+          128,
+          128
+        ],
+        "fov_mm": [
+          80.0,
+          80.0
+        ],
+        "channels": [
+          "MidBone3mm",
+          "MipSharp7mm",
+          "MidSoft5mm"
+        ]
+      }
+    },
+    "outputs": [
+      "fx_logit",
+      "mod_sev_logit",
+      "acute_logit",
+      "genant_logits",
+      "hardware_logit",
+      "geom_pred",
+      "embedding"
+    ]
+  },
+  "l1_trabecular_hu": {
+    "roi_spec": "Basivertebral-vein-free anterior 20%-65% depth (skip anterior 20% cortex & posterior 35% vein), trim 25% lateral cortex & 20% top/bottom endplates; trimmed IQR mean HU",
+    "fallback_order": [
+      "L1",
+      "T12",
+      "L2"
+    ],
+    "exclusion_rules": {
+      "p_fx_ge": 0.35,
+      "p_hardware_ge": 0.3,
+      "pct_gt_700_hu_gt": 0.01,
+      "std_hu_gt": 120.0
+    },
+    "phase_adjustment_hu": {
+      "contrast_portal_venous_or_arterial": -14.0,
+      "native": 0.0
+    },
+    "kvp_scale": {
+      "le_85_kvp": 0.79,
+      "le_105_kvp": 0.89,
+      "120_kvp": 1.0,
+      "ge_135_kvp": 1.06
+    },
+    "pickhardt_noncon_120kvp_cutoffs_hu": {
+      "high_spec_osteoporosis_le": 110.0,
+      "high_sens_osteoporosis_le": 160.0
+    }
+  },
+  "judge": "sp1_judge.json",
+  "onnx_and_runtime": {
+    "stage1_mb": 9.65,
+    "stage1_bn_nodes": 0,
+    "stage1_4t_cpu_ms": 256.0,
+    "stage1_ort_max_diff": 0.0001965,
+    "stage2_mb": 22.23,
+    "stage2_bn_nodes": 0,
+    "stage2_b3_reshape_violations": 0,
+    "stage2_4t_cpu_ms": 75.8,
+    "stage2_ort_max_diff": 1.907e-06,
+    "projected_cap_4t_cpu_s": 0.714
+  },
+  "verdict": "HOLD"
+}

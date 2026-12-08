@@ -1,0 +1,119 @@
+{
+  "model_id": "CS2-R2",
+  "version": "2.2",
+  "created_utc": "2026-12-07T14:02:49Z",
+  "architecture": {
+    "stage1": "CS2Stage1FPN_Stride2_20_36_64_112_ZeroBN_ConvTranspose3d_ViterbiDP (reused untouched)",
+    "stage2": "CS2Stage2R2_StaticB8_Cube80_0p80mm_12Views192_0p45mm_6ch2p5D_ConvNeXt_pico_HairlineSpatialPool_CrossLevelAttn",
+    "zero_batchnorm": true,
+    "zero_5d_resize": true,
+    "zero_bk_reshape": true
+  },
+  "stage1_onnx": "cs2_stage1.onnx",
+  "stage1_sha256": "206839d455c71e6958d8dc53486a26349d942a89191eed583006268fdc7df13d",
+  "stage2_onnx": "cs2-r2.onnx",
+  "stage2_sha256": "9fd68737bc6d6ea92b78dc667f2d367d5e93c00f1b1c59118fb89ce17d11bcdf",
+  "judge_file": "cs2_r2_judge.json",
+  "judge_sha256": "dd5540f2d618fa2ec06ac0749ca40d864b81cbb386ff7e1ae7b9d21223cab39f",
+  "judge_size_kb": 14.81,
+  "excluded_confounders": [
+    "cohort_id",
+    "kernel_hp_std",
+    "num_slices",
+    "orig_dx_mm",
+    "orig_dz_mm",
+    "patient_fov_mm"
+  ],
+  "operating_thresholds_cal": {
+    "spec95": 0.728466,
+    "spec93": 0.692024,
+    "spec90": 0.653122
+  },
+  "vert_platt_calibration": [
+    {
+      "vert": "C1",
+      "a": 0.586468,
+      "b": -1.334621
+    },
+    {
+      "vert": "C2",
+      "a": 0.608737,
+      "b": -0.737095
+    },
+    {
+      "vert": "C3",
+      "a": 0.74196,
+      "b": -1.349679
+    },
+    {
+      "vert": "C4",
+      "a": 0.605148,
+      "b": -1.14965
+    },
+    {
+      "vert": "C5",
+      "a": 0.618152,
+      "b": -1.142621
+    },
+    {
+      "vert": "C6",
+      "a": 0.50902,
+      "b": -1.064882
+    },
+    {
+      "vert": "C7",
+      "a": 0.511361,
+      "b": -0.979745
+    }
+  ],
+  "invariants": {
+    "zero_batchnorm": true,
+    "params_total": 12616802,
+    "params_adapter": 22840,
+    "adapter_pct": 0.181
+  },
+  "onnx_metrics": {
+    "stage1": {
+      "onnx_path": "/workspace/cs2_20261206/exports/cs2_stage1.onnx",
+      "size_mb": 8.926,
+      "opset": 17,
+      "n_nodes": 337,
+      "zero_batchnorm": true,
+      "zero_5d_resize": true,
+      "zero_bk_reshape": true,
+      "n_reshapes_total": 54,
+      "max_abs_diff_pt_vs_ort": 1.2516975402832031e-05,
+      "max_prob_diff_pt_vs_ort": 1.2516975402832031e-05,
+      "max_logit_diff_pt_vs_ort": 0.00042057037353515625,
+      "offset_diff_pt_vs_ort": 2.7626752853393555e-05,
+      "cpu_4t_sec": 0.2537
+    },
+    "stage2": {
+      "onnx_path": "/workspace/cs2_r2_20261207/exports/cs2-r2.onnx",
+      "size_mb": 48.801,
+      "opset": 17,
+      "n_nodes": 3245,
+      "zero_batchnorm": true,
+      "zero_5d_resize": true,
+      "zero_bk_reshape": true,
+      "n_reshapes_total": 38,
+      "backbone": "pico",
+      "max_abs_diff_pt_vs_ort": 1.296401023864746e-06,
+      "max_raw_diff_pt_vs_ort": 8.821487426757812e-06,
+      "fx_prob_diff_pt_vs_ort": 1.296401023864746e-06,
+      "per_out_diff": {
+        "fx_logit": 8.821487426757812e-06,
+        "p_hardware": 2.980232238769531e-07,
+        "p_degen_mimic": 5.364418029785156e-07,
+        "fx_hm_3d": 1.1920928955078125e-06,
+        "candidate_embedding": 4.76837158203125e-06
+      },
+      "cpu_4t_sec": 0.9835,
+      "cuda_fp32_sec": 0.0231
+    },
+    "total_cpu_4t_sec": 1.2372,
+    "stage2_cuda_fp32_sec": 0.0231,
+    "max_abs_diff_pt_vs_ort": 1.2516975402832031e-05
+  },
+  "verdict": "HOLD"
+}

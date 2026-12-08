@@ -1,0 +1,89 @@
+{
+  "model_id": "cc1-r1",
+  "architecture": "CC1Net_3DResNet_AgatstonPhysicsMLP",
+  "backbone_onnx": "cc1.onnx",
+  "backbone_bytes": 6509468,
+  "backbone_sha256": "e39594aad234ca6885e489fd990d8706f079192562feccc8e68223200a2c5677",
+  "non_merlin_clean": true,
+  "dataset_licenses": {
+    "CT_RATE": "CC BY-NC-SA 4.0",
+    "TotalSegV3": "CC BY 4.0"
+  },
+  "resolution_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "crop_shape": [
+    96,
+    112,
+    112
+  ],
+  "in_channels": 5,
+  "channels": [
+    "mediastinal_soft_L50_W350",
+    "agatston_calcium_L250_W800",
+    "bone_metal_stent_L600_W2400",
+    "agatston_candidate_mask_130_1200HU_no_bone_no_metal",
+    "metal_stent_hardware_mask_ge_1200HU_no_bone"
+  ],
+  "scalars": [
+    "blood_pool_p50_div200",
+    "is_contrast_est_ge125HU",
+    "tot_log_agat_div8",
+    "tot_peak_hu_norm",
+    "lad_log_agat_div8",
+    "lad_peak_hu_norm",
+    "lcx_log_agat_div8",
+    "rca_log_agat_div8",
+    "valve_log_agat_div8",
+    "log1p_metal_vox_div8",
+    "agat_core_frac_x50",
+    "inference_zero_placeholder"
+  ],
+  "outputs": {
+    "logits": [
+      "B",
+      7
+    ],
+    "logit_order": [
+      "cac_logit",
+      "valve_logit",
+      "stent_logit",
+      "tier0_none",
+      "tier1_mild",
+      "tier2_moderate",
+      "tier3_severe"
+    ]
+  },
+  "operating_point": {
+    "cac_prob_threshold_noncontrast": 0.50,
+    "cac_prob_threshold_contrast": 0.65,
+    "contrast_blood_pool_hu": 125.0,
+    "stent_metal_hu": 1200.0,
+    "stent_core_peak_hu": 1500.0,
+    "val_youden_cac_threshold": 0.3486
+  },
+  "metrics": {
+    "best_epoch": 26,
+    "val": {
+      "cac_auc": 0.8276,
+      "tier_qwk": 0.4815
+    },
+    "locked_test": {
+      "cac_auc": 0.8585,
+      "stent_auc": 1.0,
+      "tier_qwk": 0.5242,
+      "tier_acc": 0.7791
+    }
+  },
+  "directml_audit": {
+    "opset": 17,
+    "batchnorm": 0,
+    "resize_5d": 0,
+    "ort_max_abs_diff": 1.526e-05,
+    "latency_ms_cpu": 188.4,
+    "directml_safe": true
+  },
+  "created_utc": "2026-12-07T15:56:00Z"
+}

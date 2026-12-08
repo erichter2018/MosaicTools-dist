@@ -1,0 +1,102 @@
+{
+  "model_id": "hb1-r1",
+  "architecture": "HB1Net512_native_512x512_0.45mm_GroupNorm_Adapters",
+  "created_utc": "2026-12-05T23:13:09Z",
+  "onnx_file": "hb1-r1.onnx",
+  "onnx_sha256": "25d71301b417c430c7a5159a19f15b420a3b98ea79e051221af59ff4da22bf73",
+  "onnx_size_mb": 23.09,
+  "judge_file": "hb1_judge.json",
+  "judge_sha256": "c99ec7362c0e87090d45c7a52081c9af756f23abc10df7080d197c9864615bad",
+  "judge_size_kb": 13.22,
+  "parity_ref_file": "ort_parity_ref_20.npz",
+  "parity_20slice_max_abs_diff": 0.0039058327674865723,
+  "input": {
+    "name": "image",
+    "shape": [
+      "batch",
+      9,
+      512,
+      512
+    ],
+    "dtype": "float32",
+    "grid_mm": 0.45,
+    "fov_mm": 230.4,
+    "fill_hu": -1024.0,
+    "neighbour_offset_mm": 4.0,
+    "windows_lw": {
+      "brain": [
+        40,
+        80
+      ],
+      "subdural": [
+        75,
+        200
+      ],
+      "bone": [
+        600,
+        2000
+      ]
+    },
+    "channels": [
+      "brain_z",
+      "subdural_z",
+      "bone_z",
+      "brain_z_minus_4mm",
+      "subdural_z_minus_4mm",
+      "bone_z_minus_4mm",
+      "brain_z_plus_4mm",
+      "subdural_z_plus_4mm",
+      "bone_z_plus_4mm"
+    ],
+    "orientation": "radiological_axial_LPS_right_is_image_left_nose_is_top",
+    "centering": "median_xy_of_skull_bone_400_to_2500_HU_within_central_15_to_85_pct_Z"
+  },
+  "outputs": {
+    "seg_logits": {
+      "shape": [
+        "batch",
+        6,
+        512,
+        512
+      ],
+      "classes": [
+        "bg",
+        "IPH",
+        "SDH",
+        "EDH",
+        "SAH",
+        "IVH"
+      ]
+    },
+    "slice_logits": {
+      "shape": [
+        "batch",
+        6
+      ],
+      "classes": [
+        "any_bleed",
+        "IPH",
+        "SDH",
+        "EDH",
+        "SAH",
+        "IVH"
+      ]
+    },
+    "feat_map": {
+      "shape": [
+        "batch",
+        64,
+        64,
+        64
+      ],
+      "l2_normalized": true
+    }
+  },
+  "continual_learning": {
+    "zero_batchnorm_verified": true,
+    "residual_adapters_lt_2pct": true,
+    "anchor_replay_bank": "anchor_replay_bank/anchor_patches.npz",
+    "base_embeddings": "base_embeddings.npz",
+    "daily_refit_script": "refit_hb1_judge.py"
+  }
+}

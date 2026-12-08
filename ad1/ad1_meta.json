@@ -1,0 +1,69 @@
+{
+    "backbone_onnx":  "ad1.onnx",
+    "dataset_licenses":  {
+                             "AMOS22":  "CC BY 4.0",
+                             "TotalSegV3":  "CC BY 4.0"
+                         },
+    "backbone_bytes":  12719552,
+    "operating_point":  {
+                            "non_contrast_aorta_max_hu":  78,
+                            "myelolipoma_core_max_hu":  -20,
+                            "nodule_prob_threshold":  0.75,
+                            "adenoma_core_max_hu":  10,
+                            "min_diameter_mm":  10
+                        },
+    "backbone_sha256":  "b117d5b4d9861f32d2e8e49dd543a9520719baf7dd79767834122ea3cf037013",
+    "in_channels":  5,
+    "non_merlin_clean":  true,
+    "outputs":  {
+                    "nodule_adenoma_diam":  [
+                                                "B",
+                                                3
+                                            ],
+                    "adrenal_mask_logits":  [
+                                                "B",
+                                                1,
+                                                64,
+                                                64,
+                                                64
+                                            ]
+                },
+    "metrics":  {
+                    "best_epoch":  35,
+                    "locked_test":  {
+                                        "diam_mae_mm":  0.47,
+                                        "adrenal_dice":  0.8083,
+                                        "nodule_auc":  0.994
+                                    },
+                    "val":  {
+                                "diam_mae_mm":  0.48,
+                                "adrenal_dice":  0.8069,
+                                "nodule_auc":  0.9968
+                            }
+                },
+    "channels":  [
+                     "soft_tissue_L40_W400",
+                     "narrow_adenoma_L10_W120",
+                     "macroscopic_fat_L-40_W200",
+                     "low_attenuation_candidate_-25_to_12HU_nonflank",
+                     "flanking_organ_mask_liver_spleen_kidney_aorta"
+                 ],
+    "num_scalars":  12,
+    "crop_shape":  [
+                       64,
+                       64,
+                       64
+                   ],
+    "directml_audit":  {
+                           "batchnorm":  0,
+                           "resize_5d":  0
+                       },
+    "architecture":  "AD1Net_3DUNet_MultiTask_SegNoduleAdenomaDiam",
+    "resolution_mm":  [
+                          0.75,
+                          0.75,
+                          0.75
+                      ],
+    "model_id":  "ad1-r1",
+    "created_utc":  "2026-12-07T07:23:00Z"
+}

@@ -1,0 +1,73 @@
+{
+  "model_family": "SF2",
+  "version": "2.2.0-R2",
+  "created_utc": "2026-12-07T15:59:28Z",
+  "preprocessing": {
+    "orientation": "full_3d_affine_lps_unwarp_plus_pca_3d_deskew_full_skull_base_190mm",
+    "stage1_xy_px_mm_nominal": 0.55,
+    "stage1_xy_px_mm_max": 0.62,
+    "stage1_grid_xy": [
+      384,
+      384
+    ],
+    "max_slices": 288,
+    "stage1_channels": 9,
+    "stage1_channel_spec": "3x [z-step, z, z+step] of (WideBone W2400/L650, SharpCortex W1200/L500, SignedMirrorDiff) \u2014 ZERO soft-tissue channel",
+    "skull_shell_mask": "vault >= 250 HU dilated 3.5 mm; complete skull base (ant/mid/post fossae, petrous, mastoid, orbital roof, sphenoid, clivus, condyles) >= 180 HU gated within 12 mm of >= 300 HU cranial bone dilated 4.0 mm",
+    "craniotomy_bypass": "hemicranial_vault_bone_loss > 0.12 OR vault_metal_hu >= 2550 (>= 15 mm^3)",
+    "hybrid_candidates_max": 24,
+    "stage1_peaks_max": 18,
+    "deterministic_proposals_max": 6,
+    "deterministic_mode": "full_res_384x384_blackhat_hairline_and_basal_mirror_asymmetry_3basal_3vault",
+    "z_persistence_mm": 2.5,
+    "stage2_cube_mm": 0.55,
+    "stage2_cube_shape": [
+      12,
+      5,
+      32,
+      48,
+      48
+    ],
+    "stage2_cube_channels": [
+      "WideBone W2400/L650",
+      "SharpCortex W1200/L500",
+      "LocalSoft W250/L50",
+      "MirrorBone",
+      "SignedMirrorDiff"
+    ],
+    "stage2_triplanar_shape": [
+      12,
+      3,
+      128,
+      128
+    ],
+    "stage2_triplanar_channels": [
+      "WideBone W2400/L650",
+      "SharpCortex W1200/L500",
+      "0.5 + 0.5*SignedMirrorDiff"
+    ],
+    "selective_tta": {
+      "enabled": true,
+      "max_candidates": 6,
+      "min_prob": 0.08,
+      "views": 4
+    }
+  },
+  "onnx": {
+    "proposer_mb": 23.24,
+    "proposer_nodes": 495,
+    "proposer_bn": 0,
+    "proposer_parity_max_diff": 1.0371208190917969e-05,
+    "proposer_cpu4t_b16_ms": 968.7,
+    "proposer_sha256": "a0ea071cad5878125913b15e20f1c2455b358d4c2e08fc0dc773c380fb38b85b",
+    "refiner_mb": 36.27,
+    "refiner_nodes": 1312,
+    "refiner_bn": 0,
+    "refiner_resize_5d": 0,
+    "refiner_parity_max_diff": 2.86102294921875e-06,
+    "refiner_cpu4t_b12_ms": 301.2,
+    "refiner_sha256": "9f532bf35ada7a2bc11059e7c3cb0425eaa3f4564957abe572e6a85fc4220882"
+  },
+  "judge_file": "sf2_judge.json",
+  "parity_ref_file": "ort_parity_ref.npz"
+}

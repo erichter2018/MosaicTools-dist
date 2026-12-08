@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "model_id": "rf2",
+  "context_version": "rf2-strip-v4",
+  "context_file": "rf2_strip.onnx",
+  "context_sha256": "6c271f10736a0e46b165a1b78d5d12413f9708631bcdc52cd7fe069d15ddede3",
+  "context_bytes": 20505965,
+  "backbone_version": "rf2-v4",
+  "backbone_file": "rf2-v4.onnx",
+  "backbone_sha256": "5b340009112b27afdc20ff2e69f83fc714af82b8a8fb707d3491146b8b60e0bb",
+  "backbone_bytes": 38284799,
+  "judge_version": "2026-12-07.rf2v4_clean.neural3_decoupled",
+  "judge_file": "rf2_judge.json",
+  "judge_sha256": "3764c43034b2fd2d341ac3c55b1498f6e1214019266d91ad6bcf35cc20caa731",
+  "judge_bytes": 5469,
+  "compatible_backbone_version": "rf2-v4"
+}

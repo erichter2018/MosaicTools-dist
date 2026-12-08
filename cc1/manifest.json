@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "cc1",
+  "backbone_version": "cc1-r1",
+  "backbone_file": "cc1.onnx",
+  "backbone_sha256": "e39594aad234ca6885e489fd990d8706f079192562feccc8e68223200a2c5677",
+  "backbone_bytes": 6509468
+}

@@ -1,0 +1,104 @@
+{
+  "version": "pc1_judge_v1_20261207",
+  "fit_split": "cal",
+  "fit_n_scans": 271,
+  "feature_names": [
+    "s1_study_prob",
+    "s1_roi_peak",
+    "s1_roi_p999",
+    "s1_log_vox25",
+    "s2_max_prob",
+    "s2_size_weighted_prob",
+    "s2_norm_size"
+  ],
+  "clinical_floors_mm": {
+    "solid_mass": 10.0,
+    "pancreatic_cyst": 5.0,
+    "mpd_dilation": 3.5,
+    "cbd_dilation": 8.0
+  },
+  "cyst_routine_floor_mm": 10.0,
+  "tasks": {
+    "solid_mass": {
+      "weights": [
+        1.185767,
+        0.590474,
+        0.561701,
+        0.240312,
+        0.926549,
+        1.329865,
+        0.708674
+      ],
+      "bias": -3.909833,
+      "threshold": 0.2019,
+      "platt_a": 1.0367,
+      "platt_b": 0.0823,
+      "cal_auc": 0.9635,
+      "cal_sens": 0.9167,
+      "cal_spec": 0.9485,
+      "cal_ctrl_fp": 0,
+      "cal_ctrl_nc_fp": 0
+    },
+    "pancreatic_cyst": {
+      "weights": [
+        1.28742,
+        2.039466,
+        0.113403,
+        1.619209,
+        1.163034,
+        1.335406,
+        1.19492
+      ],
+      "bias": -4.254931,
+      "threshold": 0.6014,
+      "platt_a": 1.5285,
+      "platt_b": 1.057,
+      "cal_auc": 0.9989,
+      "cal_sens": 0.8235,
+      "cal_spec": 1.0,
+      "cal_ctrl_fp": 0,
+      "cal_ctrl_nc_fp": 0
+    },
+    "mpd_dilation": {
+      "weights": [
+        1.550754,
+        1.42362,
+        0.719855,
+        1.713059,
+        1.715474,
+        1.620289,
+        0.0
+      ],
+      "bias": -5.432528,
+      "threshold": 0.5237,
+      "platt_a": 1.1741,
+      "platt_b": 0.1754,
+      "cal_auc": 0.9731,
+      "cal_sens": 0.8235,
+      "cal_spec": 0.9613,
+      "cal_ctrl_fp": 0,
+      "cal_ctrl_nc_fp": 0
+    },
+    "cbd_dilation": {
+      "weights": [
+        0.890946,
+        1.52725,
+        0.729334,
+        1.441893,
+        0.894904,
+        0.862972,
+        0.503168
+      ],
+      "bias": -4.208094,
+      "threshold": 0.3024,
+      "platt_a": 1.1155,
+      "platt_b": 0.1986,
+      "cal_auc": 0.9692,
+      "cal_sens": 0.9184,
+      "cal_spec": 0.9672,
+      "cal_ctrl_fp": 1,
+      "cal_ctrl_nc_fp": 0
+    }
+  },
+  "double_duct_rule": "mpd_dilation_positive AND cbd_dilation_positive"
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "pf1",
+  "backbone_version": "pf1-r1",
+  "backbone_file": "pf1.onnx",
+  "backbone_sha256": "9be4275759e06d6bd84949c1374c6118a44cefdbef94e5ceea0050233a3ae279",
+  "backbone_bytes": 12674053
+}

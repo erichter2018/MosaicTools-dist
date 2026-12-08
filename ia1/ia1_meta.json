@@ -1,0 +1,136 @@
+{
+  "model_id": "ia1-r2",
+  "architecture": "Stage1 IA1Context3D (static 1x5x160x176x176 @ 0.75mm, 100% ChannelLayerNorm3d, ConvTranspose3d, K=24/nms=7) + Stage2 IA1CandidateNet (7ch 40^3 GroupNorm3D U-Net + 3x128^2 ConvNeXt-Femto + 22d Stage-1 Global CoW Context + <2% ZeroInitAdapters)",
+  "license_notice": "NON-COMMERCIAL RESEARCH / PERSONAL DEV ONLY (trained with RSNA25/TopCoW24/ISLES24 non-commercial data; MUST NOT ship commercially without retraining exclusively on CC-BY/consented data)",
+  "commercial_clean": false,
+  "created_utc": "2026-12-07T15:43:26Z",
+  "stage1_best_epoch": 12,
+  "stage1_val_metrics": {
+    "cow_fg_dice": 0.6425,
+    "proposer_k24_recall": {
+      "all": [
+        0.9727,
+        107,
+        110
+      ],
+      "lt3": [
+        1.0,
+        1,
+        1
+      ],
+      "3to5": [
+        0.9231,
+        24,
+        26
+      ],
+      "ge5": [
+        0.988,
+        82,
+        83
+      ]
+    },
+    "neg_max_peak_p50": 0.3329
+  },
+  "stage2_best_epoch": 5,
+  "stage2_val_metrics": {
+    "thr_05fp": 0.1339,
+    "sens_ge5_05fp": 0.7654,
+    "sens_ge3_05fp": 0.6952,
+    "sens_ge3_10fp": 0.7429,
+    "sens_lt3_05fp": 0.0,
+    "neg_spec_05fp": 0.7273,
+    "site_top1": 0.7671,
+    "cmha_dmax_mae": 1.286,
+    "cmha_dmax_ens_mae": 1.192,
+    "cmha_nw_mae": 0.944
+  },
+  "stage1_onnx_file": "ia1_ctx.onnx",
+  "stage1_onnx_sha256": "11f46a12a4a4170cd73ab598e71e46b00fcef951e6f295c07d80dab826bf68ae",
+  "stage1_onnx_size_mb": 14.25,
+  "stage2_onnx_file": "ia1-r2.onnx",
+  "stage2_onnx_sha256": "71741e41ff92d2c8eae82f612a5f3d9cb17886a403922caf3e11aa1c770c7310",
+  "stage2_onnx_size_mb": 30.32,
+  "judge_file": "ia1_judge.json",
+  "judge_sha256": "cb48fe2c93c21c6a19e789e2359cd75125d2393dc817b990d0494072a17d5134",
+  "judge_size_kb": 32.94,
+  "parity_ref_file": "ort_parity_ref.npz",
+  "parity_ref_sha256": "79b94c75927c92b17c3e9abe6a89c63eb27c46fcbbd1d7e4b504149b6a7f42cd",
+  "parity": {
+    "max_abs_diff": 3.4809112548828125e-05,
+    "max_abs_diff_stage2": 1.239776611328125e-05,
+    "diff_cow_vessel_logit": 1.6689300537109375e-05,
+    "diff_cow_vessel_prob": 1.8477439880371094e-06,
+    "diff_aneurysm_heat_logit": 3.4809112548828125e-05,
+    "diff_aneurysm_heat_prob": 7.539987564086914e-06,
+    "diff_aneurysm_logit": 6.4373016357421875e-06,
+    "diff_aux_mimic_logits": 6.4373016357421875e-06,
+    "diff_site_logits": 7.748603820800781e-06,
+    "diff_morph_mm": 9.059906005859375e-06,
+    "diff_mask_3d_logits": 1.239776611328125e-05,
+    "diff_candidate_embedding": 8.121132850646973e-07,
+    "cpu4_stage1_ms": 1449.0,
+    "cpu4_stage2_b24_ms": 1031.6,
+    "cpu4_stage2_b4_tta_ms": 157.3,
+    "cpu4_total_est_ms": 2637.8,
+    "directml_op_audit": {
+      "ia1_ctx": {
+        "opset": 17,
+        "BatchNormalization": 0,
+        "Resize": 0,
+        "InstanceNormalization": 0,
+        "Reshape": 0,
+        "ConvTranspose": 4
+      },
+      "ia1-r2": {
+        "opset": 17,
+        "BatchNormalization": 0,
+        "Resize": 0,
+        "InstanceNormalization": 21,
+        "Reshape": 42,
+        "ConvTranspose": 3
+      }
+    },
+    "real_scan_e2e_s2_logit_diff": 0.004198551177978516
+  },
+  "invariants": {
+    "stage1_params": 3545654,
+    "stage2_params": 7522108,
+    "stage2_adapter_params": 52715,
+    "stage2_adapter_pct": 0.701,
+    "stage1_norm_layers": 27,
+    "stage2_norm_layers": 21,
+    "batchnorm_layers": 0
+  },
+  "cal_metrics": {
+    "cal_n_scans": 145,
+    "cal_scan_auc": 0.9148,
+    "cal_cv3_auc": 0.8922,
+    "best_C": 0.01,
+    "operating_threshold": 0.4847,
+    "cal_neg_spec_at_thr": 0.8788,
+    "cal_fp_per_scan_at_thr": 0.1517,
+    "refit_cpu_sec": 0.401,
+    "dmax_mask_ensemble": {
+      "w_mask": 0.35,
+      "mask_scale": 1.0,
+      "val_cal_n": 10,
+      "reg_mae": 1.046,
+      "ens_mae": 0.917
+    }
+  },
+  "dmax_mask_ensemble": {
+    "w_mask": 0.35,
+    "mask_scale": 1.0,
+    "val_cal_n": 10,
+    "reg_mae": 1.046,
+    "ens_mae": 0.917
+  },
+  "operating_threshold": 0.4847,
+  "locked_test_verdict": "HOLD",
+  "continual_learning": {
+    "base_embeddings_npz": "/workspace/ia1_r2_20261207/base_embeddings.npz",
+    "base_embeddings_parquet": "/workspace/ia1_r2_20261207/base_embeddings.parquet",
+    "anchor_replay_bank": "/workspace/ia1_r2_20261207/anchor_replay_bank",
+    "golden_eval_set": "/workspace/ia1_r2_20261207/golden_eval_set"
+  }
+}

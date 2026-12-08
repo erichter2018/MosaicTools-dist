@@ -1,0 +1,51 @@
+{
+  "version": "ct3_v1",
+  "grid_mm": 1.5,
+  "size": 384,
+  "fill_hu": -1024.0,
+  "z_offsets_mm": [
+    -3.0,
+    0.0,
+    3.0
+  ],
+  "channels": 9,
+  "channel_layout": "[z-3mm:(soft,lung,bone), z:(soft,lung,bone), z+3mm:(soft,lung,bone)]",
+  "windows": [
+    [
+      40.0,
+      400.0
+    ],
+    [
+      -600.0,
+      1500.0
+    ],
+    [
+      400.0,
+      1800.0
+    ]
+  ],
+  "orientation": "radiological: patient right = image left, anterior = top, Z increasing inferior->superior",
+  "plane": "standard axial only",
+  "classes_offset": 1,
+  "outputs": {
+    "labels": {
+      "dtype": "int64",
+      "shape": [
+        1,
+        384,
+        384
+      ],
+      "note": "0=bg, c>0 -> ct3_classes[c-1]"
+    },
+    "conf": {
+      "dtype": "uint8",
+      "shape": [
+        1,
+        192,
+        192
+      ],
+      "note": "2x2 pooled max-softmax confidence 0..255"
+    }
+  },
+  "single_slice_fallback": "repeat center slice [z, z, z] when neighbors unavailable"
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "an2",
+  "backbone_version": "an2-r1",
+  "backbone_file": "an2.onnx",
+  "backbone_sha256": "13e02c283a38a995dacd6f1cbf17b326876f5d420f813e5455b7f2282bc0a74d",
+  "backbone_bytes": 12668917
+}

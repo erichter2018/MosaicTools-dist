@@ -1,0 +1,84 @@
+{
+  "model_id": "an2",
+  "version": "an2-r1",
+  "architecture": "AN2UNet3D(in_ch=4, base=24)",
+  "resolution_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "slab_shape_zyx": [
+    64,
+    96,
+    96
+  ],
+  "slab_step_mm": 44.0,
+  "orientation": "RAS",
+  "channels": [
+    {
+      "index": 0,
+      "name": "cta_vascular",
+      "window_level": 200.0,
+      "window_width": 700.0,
+      "interp": "linear"
+    },
+    {
+      "index": 1,
+      "name": "soft_tissue_thrombus",
+      "window_level": 50.0,
+      "window_width": 350.0,
+      "interp": "linear"
+    },
+    {
+      "index": 2,
+      "name": "calcium_stent",
+      "window_level": 500.0,
+      "window_width": 2000.0,
+      "interp": "linear"
+    },
+    {
+      "index": 3,
+      "name": "metal_dense_calc_mask",
+      "threshold_hu_gte": 1400.0,
+      "interp": "nearest"
+    }
+  ],
+  "inputs": {
+    "vol": [
+      "B",
+      4,
+      64,
+      96,
+      96
+    ]
+  },
+  "outputs": {
+    "outer_mask_logits": [
+      "B",
+      1,
+      64,
+      96,
+      96
+    ],
+    "max_diam_mm": [
+      "B"
+    ]
+  },
+  "mask_threshold": 0.5,
+  "metrics": {
+    "best_epoch": 32,
+    "val_outer_dice": 0.9499,
+    "val_outer_diam_mae_mm": 0.542,
+    "locked_test_outer_dice": 0.9536,
+    "locked_test_outer_diam_mae_mm": 0.508
+  },
+  "non_merlin_clean": true,
+  "licenses": {
+    "TotalSegV3": "CC-BY-4.0",
+    "AMOS22": "CC-BY-4.0"
+  },
+  "onnx_sha256": "13e02c283a38a995dacd6f1cbf17b326876f5d420f813e5455b7f2282bc0a74d",
+  "onnx_bytes": 12668917,
+  "onnx_size_mb": 12.08,
+  "directml_safe": true
+}

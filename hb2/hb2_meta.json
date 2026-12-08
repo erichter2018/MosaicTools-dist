@@ -1,0 +1,145 @@
+{
+  "model_id": "hb2-r3",
+  "created_utc": "2026-12-07T19:54:58Z",
+  "stage1_architecture": "HB2Stage1SliceNet_ConvNeXtFemto_GroupNormFPN_SliceToSegGate_ZeroInitAdapters",
+  "stage2_architecture": "HB2Stage2CubeNet_GroupNorm3D_SEResNet",
+  "stage1_onnx": "hb2_s1.onnx",
+  "stage2_onnx": "hb2-r3.onnx",
+  "judge_file": "hb2_judge.json",
+  "onnx_info": {
+    "stage1_onnx": "hb2_s1.onnx",
+    "stage2_onnx": "hb2-r3.onnx",
+    "stage1_onnx_mb": 22.02,
+    "stage2_onnx_mb": 11.58,
+    "combined_onnx_mb": 33.61,
+    "stage1_sha256": "5f6b410131d1d6fcbe3e4a400a936eb5212aed6591a038705a43b2ac4805a14d",
+    "stage2_sha256": "c713bc8d09e7050f9b0de66901152d0e8d623ef9f22bccce9e1aa29b2c3da520",
+    "stage1_ort_parity_max_diff": 2.6702880859375e-05,
+    "stage2_ort_parity_max_diff": 1.2278556823730469e-05,
+    "stage1_directml_audit": {
+      "batchnorm": 0,
+      "resize_5d": 0,
+      "bk_reshape": 0
+    },
+    "stage2_directml_audit": {
+      "batchnorm": 0,
+      "resize_5d": 0,
+      "bk_reshape": 0
+    },
+    "cpu_4thread_48slices_s": 4.025,
+    "cpu_4thread_8cubes_s": 0.208,
+    "cpu_4thread_total_s": 4.232,
+    "stage1_best_ep": 8,
+    "stage2_best_ep": 11
+  },
+  "dataset_licenses": {
+    "RSNA_ICH": "RSNA 2019 Brain CT Hemorrhage Challenge (non-commercial research / Kaggle RSNA Terms)",
+    "BHSD_MBH": "BHSD / MBH-Seg (CC BY-NC-SA 4.0; derived from RSNA)",
+    "STBI": "STBI Longitudinal Traumatic Brain Injury CT Dataset (CC BY 4.0 / PhysioNet/Open-access academic)",
+    "ISLES24_CTA": "ISLES'24 Challenge (CC BY-NC-SA 4.0)",
+    "TopCoW24_CTA": "TopCoW 2024 Challenge (Open non-commercial; commercial requires owner permission)",
+    "RSNA25_IA_CTA": "RSNA 2025 Intracranial Aneurysm Detection Challenge (RSNA Kaggle Terms; non-commercial research)",
+    "CQ500_eval_only": "Qure.ai CQ500 (CC BY-NC-SA 4.0; UNTOUCHED external test only)",
+    "PhysioNet_ICH_eval_only": "PhysioNet CT Images for Intracranial Hemorrhage Detection (PhysioNet Credentialed/OAb; UNTOUCHED external test only)"
+  },
+  "preprocessing": {
+    "orientation": "radiological_axial_LPS_with_3D_affine_unshear",
+    "fov_padding_norm": "hu <= -1024 -> -1024",
+    "craniectomy_first_3d_deskew": true,
+    "stage1_input_shape": [
+      16,
+      12,
+      320,
+      320
+    ],
+    "stage1_grid_mm": 0.72,
+    "stage1_max_slices": 80,
+    "stage1_windows_lw": {
+      "brain": [
+        40,
+        80
+      ],
+      "subdural": [
+        80,
+        200
+      ],
+      "wide_csf": [
+        35,
+        150
+      ],
+      "bone": [
+        500,
+        2000
+      ]
+    },
+    "stage1_channels": [
+      "brain_z",
+      "subdural_z",
+      "wide_csf_z",
+      "brain_zm4",
+      "subdural_zm4",
+      "wide_csf_zm4",
+      "brain_zp4",
+      "subdural_zp4",
+      "wide_csf_zp4",
+      "bone_z",
+      "mirror_diff_brain",
+      "mirror_diff_subdural"
+    ],
+    "stage1_seg_classes": [
+      "bg",
+      "EDH",
+      "IPH",
+      "IVH",
+      "SAH",
+      "SDH",
+      "pneumocephalus_air"
+    ],
+    "stage1_slice_classes": [
+      "any_ich",
+      "EDH",
+      "IPH",
+      "IVH",
+      "SAH",
+      "SDH",
+      "chronic_sdh_hygroma",
+      "pneumocephalus_aux",
+      "contrast_ct_aux",
+      "postop_craniotomy_aux"
+    ],
+    "stage2_input_shape": [
+      8,
+      6,
+      32,
+      48,
+      48
+    ],
+    "stage2_spacing_zyx_mm": [
+      1.5,
+      1.0,
+      1.0
+    ],
+    "stage2_channels": [
+      "brain",
+      "subdural",
+      "wide_csf",
+      "bone",
+      "3d_mirror_diff",
+      "dist_to_inner_table_norm"
+    ],
+    "stage2_output_classes": [
+      "acute_bleed",
+      "EDH",
+      "IPH",
+      "IVH",
+      "SAH",
+      "SDH",
+      "chronic_sdh",
+      "mimic_aux",
+      "pneumocephalus_aux",
+      "contrast_aux"
+    ]
+  },
+  "zero_batchnorm_verified": true,
+  "residual_adapters_lt_2pct": true
+}

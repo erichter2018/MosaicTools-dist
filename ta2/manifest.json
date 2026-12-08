@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "model_id": "ta2",
+  "backbone_version": "ta2-r1",
+  "backbone_file": "ta2-r1.onnx",
+  "backbone_sha256": "0833813432f01807aa93063cf9cde49b682baef3f6fb06970fcbbea10729a946",
+  "backbone_bytes": 29854214,
+  "judge_version": "ta2-r1",
+  "judge_file": "ta2_judge.json",
+  "judge_sha256": "b3f3319aab143fc833457130cf3f6ca5da7a4bda8be77ce401ac278e5cad116d",
+  "judge_bytes": 11768,
+  "compatible_backbone_version": "ta2-r1"
+}

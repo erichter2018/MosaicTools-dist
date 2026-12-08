@@ -1,0 +1,103 @@
+{
+  "model_id": "ao1-r3",
+  "version": "3.0",
+  "winner_candidate": "C2_gn3d_r18ms_highreg",
+  "organs": [
+    "gallbladder",
+    "spleen",
+    "kidney_left",
+    "kidney_right",
+    "prostate_uterus"
+  ],
+  "classes": [
+    "PRESENT",
+    "ABSENT",
+    "NOT_COVERED"
+  ],
+  "temperature": 1.21,
+  "per_organ_temperatures": {
+    "gallbladder": 1.43,
+    "spleen": 0.93,
+    "kidney_left": 0.94,
+    "kidney_right": 1.12,
+    "prostate_uterus": 1.39
+  },
+  "temperature_baked_in_onnx": true,
+  "thresholds": {
+    "cal_95spec": 0.4885,
+    "cal_98spec": 0.7638,
+    "cal_99spec": 0.8451,
+    "recommended_clinical": 0.7638
+  },
+  "per_organ_thresholds": {
+    "spec95": {
+      "gallbladder": 0.744,
+      "spleen": 0.0084,
+      "kidney_left": 0.0296,
+      "kidney_right": 0.1185,
+      "prostate_uterus": 0.8331
+    },
+    "spec98": {
+      "gallbladder": 0.8014,
+      "spleen": 0.0487,
+      "kidney_left": 0.1095,
+      "kidney_right": 0.757,
+      "prostate_uterus": 0.9119
+    },
+    "recommended_clinical": {
+      "gallbladder": 0.8014,
+      "spleen": 0.0487,
+      "kidney_left": 0.1095,
+      "kidney_right": 0.757,
+      "prostate_uterus": 0.9119
+    }
+  },
+  "resolution_mm": {
+    "vol_3d": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "views_2d": 0.75
+  },
+  "inputs": {
+    "vol_3d": [
+      1,
+      6,
+      64,
+      80,
+      80
+    ],
+    "views_2d": [
+      1,
+      3,
+      6,
+      128,
+      128
+    ],
+    "scalars": [
+      1,
+      16
+    ],
+    "organ_id": [
+      1
+    ]
+  },
+  "outputs": {
+    "logits": [
+      1,
+      3
+    ]
+  },
+  "static_batch_1": true,
+  "non_merlin_clean": true,
+  "licenses": {
+    "TotalSegV3": "CC-BY-4.0",
+    "AMOS22": "CC-BY-4.0",
+    "BodyMaps/CancerVerse": "CC-BY-NC-ND-4.0"
+  },
+  "note_license_nd": "Includes BodyMaps/CancerVerse (CC-BY-NC-ND-4.0) multi-center CT cohorts in addition to TotalSegV3 (CC-BY-4.0) and AMOS22 (CC-BY-4.0). CancerVerse carries a NonCommercial-NoDerivatives (CC-BY-NC-ND-4.0) license; non-commercial research / internal clinical evaluation use only unless separate commercial/derivative rights are obtained. Zero Merlin data used (non_merlin_clean=true).",
+  "onnx_sha256": "56cb09a32c86fe057f0d492754ac1f61015868ee3e980b82a0fe0a3cdd08525d",
+  "onnx_size_mb": 50.53,
+  "directml_safe": true
+}

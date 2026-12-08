@@ -1,0 +1,13 @@
+{
+    "schema_version":  1,
+    "model_id":  "hb1",
+    "backbone_version":  "hb1-r1",
+    "backbone_file":  "hb1-r1.onnx",
+    "backbone_sha256":  "25d71301b417c430c7a5159a19f15b420a3b98ea79e051221af59ff4da22bf73",
+    "backbone_bytes":  24210978,
+    "judge_version":  "2026-12-05.1",
+    "judge_file":  "judges/hb1_judge_2026-12-05.1.json",
+    "judge_sha256":  "c99ec7362c0e87090d45c7a52081c9af756f23abc10df7080d197c9864615bad",
+    "judge_bytes":  13542,
+    "compatible_backbone_version":  "hb1-r1"
+}

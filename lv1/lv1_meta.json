@@ -1,0 +1,98 @@
+{
+  "model_id": "lv1-r3",
+  "modality": "Head CTA (Thin Arterial <= 1.35 mm)",
+  "clinical_target": "Proximal Large Vessel Occlusion (ICA, M1, M2, Basilar)",
+  "methodology": "Paired-Twin Multi-Center (22+ Hospitals) 3D Intraluminal Clot + Collateral Occlusion Synthesis with Matched-Scanner Margin Ranking & GRL",
+  "maturity_badge": "(experimental)",
+  "commercial_use": false,
+  "graduation_requirements": "Untouched external CODEC-IV (159 Calgary CTAs) + live-shift validation required for (beta) graduation.",
+  "created_utc": "2026-12-07T20:09:34Z",
+  "datasets": {
+    "ISLES24": "CC BY-NC-SA 4.0 (TUM Munich + USZ Zurich; non-commercial research/dev scope; pure ACA/PCA excluded)",
+    "TopCoW24": "opendata.swiss non-commercial (USZ Zurich intact controls; occult LVOs topcow_ct_001 & topcow_ct_010 excluded)",
+    "RSNA25_IA_CTA": "21-institution multi-center thin arterial controls (~1,250 train CTAs with RSNA25_26class_Seg 13-vessel CoW masks for Paired-Twin training ONLY; 0% in val/cal/test)",
+    "CMHA_CTA": "131 independent-center thin arterial patent controls (train ONLY)"
+  },
+  "judge_file": "lv1_judge.json",
+  "judge_sha256": "373fbdd7c3e6bca1544ac71a23ab5566ce2c5e445124cfb383e61f2c7c06164a",
+  "judge_size_kb": 9.79,
+  "judge_cal_metrics": {
+    "cv_auc_val_cal": 0.8877,
+    "best_C": 0.005,
+    "best_emb_scale": 0.6,
+    "cal_auc": 0.8725,
+    "operating_threshold": 0.67,
+    "cal_sens": 0.5294,
+    "cal_spec": 0.9697
+  },
+  "invariants": {
+    "stage1_params": 1014096,
+    "stage2_params": 6493779,
+    "stage2_adapter_params": 18008,
+    "stage2_adapter_pct": 0.277,
+    "stage1_groupnorm_layers": 19,
+    "stage2_groupnorm_layers": 14,
+    "batchnorm_layers": 0
+  },
+  "graph_s1": {
+    "path": "/workspace/lv1_r3_20261207/exports/lv1_stage1.onnx",
+    "bn_nodes": 0,
+    "resize_nodes": 0,
+    "suspicious_reshapes": 0,
+    "total_nodes": 263,
+    "op_counts_top": {
+      "Constant": 69,
+      "Reshape": 38,
+      "Mul": 36,
+      "Add": 26,
+      "Conv": 21,
+      "InstanceNormalization": 19,
+      "Shape": 19,
+      "Sigmoid": 17,
+      "Identity": 3,
+      "ConvTranspose": 3,
+      "Slice": 3,
+      "ReduceMean": 2
+    }
+  },
+  "graph_s2": {
+    "path": "/workspace/lv1_r3_20261207/exports/lv1-r3.onnx",
+    "bn_nodes": 0,
+    "resize_nodes": 0,
+    "suspicious_reshapes": 0,
+    "total_nodes": 646,
+    "op_counts_top": {
+      "Constant": 116,
+      "Mul": 103,
+      "Conv": 95,
+      "Add": 70,
+      "Transpose": 68,
+      "LayerNormalization": 41,
+      "Reshape": 28,
+      "Div": 25,
+      "Erf": 24,
+      "Sigmoid": 16,
+      "Shape": 15,
+      "InstanceNormalization": 14
+    }
+  },
+  "stage1_onnx_file": "lv1_stage1.onnx",
+  "stage1_onnx_sha256": "f281753af8b1eeba7edb9bbcdab39e0da96db8d22d4b770b63fe61a016cdde9e",
+  "stage1_onnx_size_mb": 3.9,
+  "stage2_onnx_file": "lv1-r3.onnx",
+  "stage2_onnx_sha256": "ffebaab2b8ed47c34795789e11af29af61d7a25f688ac937d7ab429a5b5a1d8e",
+  "stage2_onnx_size_mb": 24.92,
+  "lv1_onnx_alias_sha256": "ffebaab2b8ed47c34795789e11af29af61d7a25f688ac937d7ab429a5b5a1d8e",
+  "parity_ref_file": "ort_parity_ref.npz",
+  "parity_ref_sha256": "d89be16be04b5ac3ffb58b03f103b17ae5a8212804f022c058e66c8487dd9385",
+  "parity": {
+    "stage1_max_abs_diff": 3.337860107421875e-05,
+    "stage1_raw_logit_max_abs_diff": 0.00015926361083984375,
+    "stage1_cow_prob_max_abs_diff": 3.2782554626464844e-06,
+    "stage2_max_abs_diff": 2.384185791015625e-06,
+    "max_abs_diff": 3.337860107421875e-05,
+    "cpu4_stage1_ms": 196.2,
+    "cpu4_stage2_b8_ms": 60.3,
+    "cpu4_total_s": 0.257
+  }
+}

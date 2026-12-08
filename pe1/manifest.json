@@ -1,0 +1,17 @@
+{
+    "schema_version":  1,
+    "model_id":  "pe1",
+    "context_version":  "pe1-stage1-r1",
+    "context_file":  "pe1_stage1.onnx",
+    "context_sha256":  "38faaf8c27e38d6b757bb81dc0e2a87b9b66293ee0e86bba08d0a3fd65ee50a7",
+    "context_bytes":  14107532,
+    "backbone_version":  "pe1-r1",
+    "backbone_file":  "pe1-r1.onnx",
+    "backbone_sha256":  "79a58c09fa92161c0837f545872f99ecf7c02e0bff3ff0e7edd2f9251f304315",
+    "backbone_bytes":  21633878,
+    "judge_version":  "pe1-r1-judge-2026-12-07.2-mono",
+    "judge_file":  "pe1_judge.json",
+    "judge_sha256":  "4a612146c4fd4d637a858142e9dbb38cf9f512fa3b2cb5120d6e1e51ec1a6408",
+    "judge_bytes":  3459,
+    "compatible_backbone_version":  "pe1-r1"
+}
