@@ -1,0 +1,9 @@
+﻿Corresponding OpenJDK 17.0.21+9 source archive for FixLayout 0.3.52 (GPLv2 with Classpath Exception)
+
+Original archive: OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
+SHA-256: 89a455fa83b19e3a166bca47a465d51712441be607543dd465083ef2437a426d
+Upstream: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
+Single-file mirror on this repository: https://github.com/erichter2018/MosaicTools-dist/releases/download/v6.4.31/OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
+
+Because GitHub git blobs cap at 100 MB, the exact source archive is also provided here in two binary parts:
+  cat OpenJDK17U-jdk-sources_17.0.21_9.tar.gz.part1 OpenJDK17U-jdk-sources_17.0.21_9.tar.gz.part2 > OpenJDK17U-jdk-sources_17.0.21_9.tar.gz
