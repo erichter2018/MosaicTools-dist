@@ -49,20 +49,20 @@
 </section>
 
   <section class="module">
-    <h2>✨ New in v6.6.4</h2>
+    <h2>✨ New in v7.0.12</h2>
     <div class="spotlight">
       
       <div class="spot-ver spot-newest">
-        <div class="spot-head"><span class="spot-vnum">v6.6.4</span></div>
-        <ul><li>NEW: Hover over an MTRec change to review the original wording. Click to restore it.</li><li>IMPROVED: Automatic comparisons read checked priors directly from InteleViewer and exclude the starred current study. OCR remains available as a fallback.</li><li>FIXED: Improved rib counting and spine labels when slices are tilted or gaps appear.</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.12</span></div>
+        <ul><li>FIXED: Stopped MosaicTools from re-downloading the Fix Layout companion package on every startup once it is already installed, speeding up launch and allowing offline reuse.</li><li>FIXED: Kept fast Mosaic accessibility reads active on reports with large numbers of detached or hidden elements instead of falling back to slower accessibility scans.</li><li>FIXED: Reduced repeated background startup logs while InteleViewer is waiting at the login screen.</li></ul>
       </div>
       <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v6.6.3</span></div>
-        <ul><li>IMPROVED: Upgraded Fix Layout to 0.3.63 to suppress Auto-fix layout resets after intentional manual viewport changes on the active study; Smart Label Spine automatically redirects non-sagittal active panes to the curr…</li><li>FIXED: Classified calcific renal stones adjacent to the kidney as renal calculi rather than adrenal nodules in Auto-Measure; and hardened HIPAA/PHI de-identification, draft formatting guards, and clinical text, tube/l…</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.11</span></div>
+        <ul><li>FIXED: On Mosaic 2.0 (without the direct Mosaic connection), clicking the Clinical History box, pressing Get Prior, or inserting into an empty Impression now brings the Mosaic window to the front before scanning the r…</li><li>FIXED: Scrolled-off Clinical History/Comparison heading fields and zero-width characters in multi-prior Mosaic 2.0 comparison lines are now handled cleanly during replacement.</li></ul>
       </div>
       <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v6.6.2</span></div>
-        <ul><li>IMPROVED: Major Unwound Ribs tracing overhaul — added Viterbi minimum-cost rib rescue, multi-guide/rib-relative HU floors, scapula vertical-plate proof, spine-anchored posterior cutoff rescue, multi-rib downward merge…</li><li>FIXED: Required a visible, renderable InteleViewer window for active-study detection and pane reads so closed InteleViewer windows hide idle MosaicTools panels cleanly, and matched Hash16 frame keys against raw FrameO…</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.10</span></div>
+        <ul><li>FIXED: Hardened Process Report with the microphone on (when Auto-stop dictation is enabled) to check the live Windows microphone state, prefer Mosaic's own mic indicator, wait up to 3.5 seconds for dictation to stop, …</li></ul>
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@
 </section>
 </main>
 <footer class="footer">
-  <div>Documents <strong>MosaicTools v6.6.4</strong> · built 2026-12-15</div>
+  <div>Documents <strong>MosaicTools v7.0.12</strong> · built 2026-12-23</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "";</script>
