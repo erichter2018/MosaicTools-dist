@@ -49,20 +49,20 @@
 </section>
 
   <section class="module">
-    <h2>✨ New in v7.0.12</h2>
+    <h2>✨ New in v7.0.17</h2>
     <div class="spotlight">
       
       <div class="spot-ver spot-newest">
-        <div class="spot-head"><span class="spot-vnum">v7.0.12</span></div>
-        <ul><li>FIXED: Stopped MosaicTools from re-downloading the Fix Layout companion package on every startup once it is already installed, speeding up launch and allowing offline reuse.</li><li>FIXED: Kept fast Mosaic accessibility reads active on reports with large numbers of detached or hidden elements instead of falling back to slower accessibility scans.</li><li>FIXED: Reduced repeated background startup logs while InteleViewer is waiting at the login screen.</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.17</span></div>
+        <ul><li>IMPROVED: Faster Auto-Measure clicks on CT studies by reading images directly without waiting for screen capture pauses or running the backup engine unnecessarily.</li><li>FIXED: Rib Numbering and Unwound Ribs now handle CT series with occasional duplicate slice positions instead of skipping the series.</li></ul>
       </div>
       <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v7.0.11</span></div>
-        <ul><li>FIXED: On Mosaic 2.0 (without the direct Mosaic connection), clicking the Clinical History box, pressing Get Prior, or inserting into an empty Impression now brings the Mosaic window to the front before scanning the r…</li><li>FIXED: Scrolled-off Clinical History/Comparison heading fields and zero-width characters in multi-prior Mosaic 2.0 comparison lines are now handled cleanly during replacement.</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.16</span></div>
+        <ul><li>FIXED: Stopped Fix Layout from repeatedly restarting every minute on unsupported InteleViewer versions or stalled bridge sessions.</li><li>FIXED: Upgraded Fix Layout to 0.3.70 to resolve multi-window Data Bridge selection stalls.</li></ul>
       </div>
       <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v7.0.10</span></div>
-        <ul><li>FIXED: Hardened Process Report with the microphone on (when Auto-stop dictation is enabled) to check the live Windows microphone state, prefer Mosaic's own mic indicator, wait up to 3.5 seconds for dictation to stop, …</li></ul>
+        <div class="spot-head"><span class="spot-vnum">v7.0.14</span></div>
+        <ul><li>IMPROVED: Prioritized the primary axial CT series during background copy and kept the Fix Layout companion watchdog automatically restarting after InteleViewer restarts.</li><li>IMPROVED: Anatomy and Draft Copy now capture all visible markings across every overlay mode.</li><li>FIXED: Corrected overlay mask alignment on rectangular (non-square) CT matrices.</li></ul>
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@
 </section>
 </main>
 <footer class="footer">
-  <div>Documents <strong>MosaicTools v7.0.12</strong> · built 2026-12-23</div>
+  <div>Documents <strong>MosaicTools v7.0.17</strong> · built 2026-12-26</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "";</script>
